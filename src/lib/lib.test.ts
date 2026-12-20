@@ -1,7 +1,7 @@
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isolate, money, needleAngle } from './format.ts';
+import { isolate, money, needleAngle, searchKey } from './format.ts';
 import { buildFamilies, stackFamilies, pickVariant, flavours } from './variants.ts';
 import catalog from '../data/catalog.json' with { type: 'json' };
 
@@ -47,6 +47,9 @@ test('checkout validation', () => {
   const ok = { name: 'Mona', phone: '010 1234 5678', area: 'a', street: '41 St', flat: '3' };
   assert.deepEqual(checkoutErrors(ok, 'delivery'), {});
   assert.equal(checkoutErrors({ ...ok, phone: '0101234567' }, 'delivery').phone, 'errPhoneFmt');
+  assert.equal(checkoutErrors({ ...ok, phone: '+20 10 1234 5678' }, 'delivery').phone, undefined);
+  assert.equal(checkoutErrors({ ...ok, phone: '00201012345678' }, 'delivery').phone, undefined);
+  assert.equal(checkoutErrors({ ...ok, phone: '+20 1234' }, 'delivery').phone, 'errPhoneFmt');
   assert.equal(checkoutErrors({ ...ok, phone: ' ' }, 'delivery').phone, 'errPhone');
   // Pickup needs no address.
   assert.deepEqual(checkoutErrors({ ...ok, area: '', street: '', flat: '' }, 'pickup'), {});
@@ -71,4 +74,10 @@ test('motion helpers', () => {
   const n = needleFrames(-150, -90);
   assert.equal(n[1].rotate, '-72deg'); // overshoots past -90 by 30% of the 60° swing
   assert.equal(n.at(-1)!.rotate, '-90deg');
+});
+
+test('searchKey folds Arabic spelling variants', () => {
+  assert.ok(searchKey('إكلير – شوكولاتة').includes(searchKey('اكلير شوكولاته').split(' ')[0]));
+  assert.equal(searchKey('أم علي'), searchKey('ام علي'));
+  assert.equal(searchKey('Éclair'), 'éclair');
 });

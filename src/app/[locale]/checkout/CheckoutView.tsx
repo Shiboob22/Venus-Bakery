@@ -14,8 +14,14 @@ import { Icon } from '@/components/Icon';
 import { useLine } from '@/components/Line';
 import styles from './checkout.module.css';
 
-/** Guest checkout. shortcut: the order is only saved in this browser; wire a real order API before launch. */
+/** Guest checkout. Waits for browser storage so the saved bag and zone seed the form. */
 export function CheckoutView() {
+  const { ready } = useBag();
+  return ready ? <CheckoutForm /> : <div className={styles.emptyPage} />;
+}
+
+/** shortcut: the order is only saved in this browser; wire a real order API before launch. */
+function CheckoutForm() {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();

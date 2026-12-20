@@ -19,6 +19,11 @@ export function money(n: number, locale: Locale): string {
 }
 
 /** Scale-dial needle angle: 0–5 kg maps to -150°…150°. */
+/** Search key: lowercase, with Arabic alef/hamza, taa marbuta and alef maqsura forms folded and diacritics and tatweel removed. */
+export function searchKey(s: string): string {
+  return s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+}
+
 export function needleAngle(kg: number): string {
   return `${(-150 + (Math.min(5, Math.max(0, kg)) / 5) * 300).toFixed(1)}deg`;
 }

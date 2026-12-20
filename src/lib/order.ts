@@ -2,10 +2,10 @@ export type Fulfil = 'delivery' | 'pickup';
 export type Form = { name: string; phone: string; area: string; street: string; flat: string };
 export type FieldErr = 'errName' | 'errPhone' | 'errPhoneFmt' | 'errArea' | 'errStreet' | 'errFlat';
 
-/** Message key per invalid field (empty object = valid). Egyptian mobile: 11 digits starting 01. */
+/** Message key per invalid field (empty object = valid). Egyptian mobile: 11 digits starting 01, with or without the +20 / 0020 country code. */
 export function checkoutErrors(f: Form, fulfil: Fulfil): Partial<Record<keyof Form, FieldErr>> {
   const e: Partial<Record<keyof Form, FieldErr>> = {};
-  const digits = f.phone.replace(/\D/g, '');
+  const digits = f.phone.replace(/\D/g, '').replace(/^(00)?20(?=1\d{9}$)/, '0');
   if (!f.name.trim()) e.name = 'errName';
   if (!digits) e.phone = 'errPhone';
   else if (!/^01\d{9}$/.test(digits)) e.phone = 'errPhoneFmt';

@@ -6,6 +6,7 @@ import { Link, useRouter, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { categories, familyOf, products } from '@/data/catalog';
 import { stackFamilies } from '@/lib/variants';
+import { searchKey } from '@/lib/format';
 import { Icon } from '@/components/Icon';
 import { MenuCard } from '@/components/ProductCard';
 import { useBag } from '@/components/BagProvider';
@@ -45,8 +46,8 @@ export function MenuView() {
   // Previous = products from orders saved in this browser.
   const ordered = new Set(orders.flatMap((o) => Object.keys(o.bag)));
   let list = tab === 'menu' ? products.filter((p) => !cat || p.cat === cat.id) : tab === 'previous' ? products.filter((p) => ordered.has(p.id)) : products.filter((p) => favs[p.id]);
-  const tokens = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (tokens.length) list = list.filter((p) => tokens.every((w) => `${p.en} ${p.ar}`.toLowerCase().includes(w)));
+  const tokens = searchKey(q.trim()).split(/\s+/).filter(Boolean);
+  if (tokens.length) list = list.filter((p) => tokens.every((w) => searchKey(`${p.en} ${p.ar}`).includes(w)));
   if (kilo) list = list.filter((p) => p.g);
   if (avail) list = list.filter((p) => !p.soldOut);
   if (sort === 'name') list = [...list].sort((a, b) => a[locale].localeCompare(b[locale], locale));
