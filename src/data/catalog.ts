@@ -1,5 +1,6 @@
 import data from './catalog.json';
 import type { Locale } from '@/i18n/routing';
+import { buildFamilies, type Family } from '@/lib/variants';
 
 export type Category = { id: string; ar: string; en: string; bloom?: boolean };
 export type Product = {
@@ -14,3 +15,6 @@ export const featured = data.featureIds.map((id) => productById[id]);
 export const bundles = data.bundles;
 
 export const otherLocale = (l: Locale): Locale => (l === 'ar' ? 'en' : 'ar');
+
+export const families = buildFamilies(products);
+export const familyOf: Record<string, Family> = Object.fromEntries(families.flatMap((f) => f.variants.map((v) => [v.id, f])));

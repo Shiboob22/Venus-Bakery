@@ -143,3 +143,22 @@ article:hover .zoom > *, a:hover > .zoom > * { scale: 1.05; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Chips: 44px pills. On = teal. Works for aria-pressed toggles and role=radio. */
+.chip {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--crust);
+  background: var(--flour);
+  color: var(--crust);
+  font: 500 14px/1 var(--font-readex), sans-serif;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--teal); border-color: var(--teal); color: var(--flour); }

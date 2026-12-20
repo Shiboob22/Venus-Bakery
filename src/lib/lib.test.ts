@@ -1,0 +1,42 @@
+// Run: npm test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { isolate, money, needleAngle } from './format.ts';
+import { buildFamilies, stackFamilies, pickVariant, flavours } from './variants.ts';
+import catalog from '../data/catalog.json' with { type: 'json' };
+
+test('money formats per locale', () => {
+  assert.equal(money(17.5, 'en'), 'EGP 17.50');
+  assert.equal(money(40, 'ar'), '40 ج.م');
+});
+
+test('isolate wraps placeholders, deeply', () => {
+  assert.deepEqual(isolate({ a: 'Call [phone]', b: ['[x]'] }), { a: 'Call \u2068[phone]\u2069', b: ['\u2068[x]\u2069'] });
+});
+
+test('needle angle clamps 0–5 kg', () => {
+  assert.equal(needleAngle(0), '-150.0deg');
+  assert.equal(needleAngle(0.25), '-135.0deg');
+  assert.equal(needleAngle(9), '150.0deg');
+});
+
+const fams = buildFamilies(catalog.products);
+const familyOf = Object.fromEntries(fams.flatMap((f) => f.variants.map((v) => [v.id, f])));
+
+test('donuts family merges topped and stuffed', () => {
+  const donuts = familyOf['donuts-nutella'];
+  assert.equal(donuts, familyOf['stuffed-donuts-classic']);
+  assert.ok(donuts.hasFill);
+  assert.equal(flavours(donuts).length, 5); // Nutella, Lotus, Caramel, White Chocolate, Classic
+  const nutella = donuts.variants.find((v) => v.id === 'donuts-nutella')!;
+  assert.equal(pickVariant(donuts, nutella, { stuffed: true })?.id, 'stuffed-donuts-nutella');
+  const classic = donuts.variants.find((v) => v.id === 'stuffed-donuts-classic')!;
+  assert.equal(pickVariant(donuts, classic, { stuffed: false }), undefined); // no topped classic
+  assert.equal(pickVariant(donuts, classic, { en: 'Lotus' })?.id, 'stuffed-donuts-lotus');
+});
+
+test('stacking keeps one card per family', () => {
+  const stacked = stackFamilies(catalog.products, familyOf);
+  assert.equal(stacked.filter((p) => familyOf[p.id] === familyOf['rusks-plain']).length, 1);
+  assert.ok(stacked.some((p) => p.id === 'fino'));
+});

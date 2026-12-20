@@ -13,3 +13,11 @@
 .bundlePhoto { position: relative; aspect-ratio: 4 / 3; background: var(--flour); margin: 16px 16px 0; }
 .bundleBody { padding: 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
 .bundleFoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.menuCard { display: flex; flex-direction: column; gap: 12px; }
+.menuPhoto { position: relative; aspect-ratio: 1 / 1; background: var(--sand); }
+.tag {
+  position: absolute; bottom: 10px; inset-inline-start: 10px; padding: 4px 10px; border-radius: 999px;
+  background: var(--flour); color: var(--crust); font-size: 12px; font-weight: 600; line-height: 1.4;
+}
+.menuRow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto; }

@@ -5,13 +5,18 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 /** Bag lines keyed by productId, `productId:size` for kilo items, or `bundle-*` / `gift-*`. */
 export type Bag = Record<string, number>;
 
-type BagApi = { bag: Bag; count: number; qty: (key: string) => number; add: (key: string, delta: number) => void };
+type BagApi = {
+  bag: Bag; count: number; qty: (key: string) => number; add: (key: string, delta: number) => void;
+  /** Whether the bag drawer is open. */
+  open: boolean; setOpen: (open: boolean) => void;
+};
 
 const KEY = 'venus-bag-v1';
 const BagContext = createContext<BagApi | null>(null);
 
 export function BagProvider({ children }: { children: React.ReactNode }) {
   const [bag, setBag] = useState<Bag>({});
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -38,7 +43,9 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     count: Object.values(bag).reduce((a, b) => a + b, 0),
     qty: (key) => bag[key] || 0,
     add,
-  }), [bag, add]);
+    open,
+    setOpen,
+  }), [bag, add, open]);
 
   return <BagContext.Provider value={api}>{children}</BagContext.Provider>;
 }

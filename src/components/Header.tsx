@@ -1,5 +1,7 @@
 'use client';
 
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -18,19 +20,29 @@ const NAV = [
 export const isActive = (pathname: string, match: string[]) =>
   match.some((m) => pathname === m || pathname.startsWith(m + '/'));
 
-function LangToggle() {
+function LangLink({ query = '' }: { query?: string }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   const other = otherLocale(locale);
   return (
-    <Link href={pathname} locale={other} lang={other} aria-label={t('langAria')} className={styles.lang}>
+    <Link href={query ? `${pathname}?${query}` : pathname} locale={other} lang={other} aria-label={t('langAria')} className={styles.lang}>
       {t('langSwitch')}
     </Link>
   );
 }
 
-// shortcut: the zone picker and bag drawer arrive in build step 6; until then these buttons do nothing.
+function LangWithQuery() {
+  return <LangLink query={useSearchParams().toString()} />;
+}
+
+/** Same page in the other language, keeping the menu's query (filters, search). */
+function LangToggle() {
+  // Suspense keeps static pages static; the fallback link drops the query until hydration.
+  return <Suspense fallback={<LangLink />}><LangWithQuery /></Suspense>;
+}
+
+// shortcut: the zone picker arrives in build step 6; until then the pill does nothing.
 function ZonePill({ full }: { full?: boolean }) {
   const t = useTranslations();
   return (
@@ -50,7 +62,7 @@ export function BagBadge({ className }: { className: string }) {
 export function Header({ logo }: { logo: React.ReactNode }) {
   const t = useTranslations();
   const pathname = usePathname();
-  const { count } = useBag();
+  const { count, setOpen } = useBag();
   const labels = t.raw('nav') as string[];
   const bagLabel = count ? t('bagAriaCount', { count }) : t('bagAria');
 
@@ -75,10 +87,10 @@ export function Header({ logo }: { logo: React.ReactNode }) {
           </div>
           <ZonePill />
           <div className={styles.end}>
-            <Link href="/menu" aria-label={t('searchAria')} className={styles.iconBtn}><Icon name="search" /></Link>
+            <Link href="/menu?search=1" aria-label={t('searchAria')} className={styles.iconBtn}><Icon name="search" /></Link>
             <LangToggle />
             <Link href="/account" aria-label={t('accountAria')} className={styles.iconBtn}><Icon name="user" /></Link>
-            <button type="button" aria-label={bagLabel} className={styles.iconBtn} data-bagtarget="">
+            <button type="button" aria-label={bagLabel} className={styles.iconBtn} data-bagtarget="" onClick={() => setOpen(true)}>
               <Icon name="bag" />
               <BagBadge className={styles.badge} />
             </button>
@@ -95,7 +107,7 @@ export function Header({ logo }: { logo: React.ReactNode }) {
           <Link href="/" aria-label={t('homeAria')} className={styles.home}>{logo}</Link>
           <span className={styles.spacer} />
           <LangToggle />
-          <Link href="/menu" aria-label={t('searchAria')} className={styles.iconBtn}><Icon name="search" /></Link>
+          <Link href="/menu?search=1" aria-label={t('searchAria')} className={styles.iconBtn}><Icon name="search" /></Link>
         </div>
       </header>
       <div className={`${styles.mzone} mob-only`}><ZonePill full /></div>

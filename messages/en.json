@@ -1,9 +1,17 @@
 {
-  "meta": { "title": "Venus Bakery & Café · Heliopolis", "description": "Your morning, still Venus. Bread and pastries from Mahkama Square, Heliopolis, since the 1950s." },
+  "meta": {
+    "title": "Venus Bakery & Café · Heliopolis",
+    "description": "Your morning, still Venus. Bread and pastries from Mahkama Square, Heliopolis, since the 1950s."
+  },
   "announce": "Delivery to [delivery area]. Order by [cut-off] for the morning bake.",
   "introSlogan": "Your morning, still Venus.",
   "introSince": "Since the 1950s",
-  "nav": ["Menu", "Ramadan & Eid", "Our story", "Visit us"],
+  "nav": [
+    "Menu",
+    "Ramadan & Eid",
+    "Our story",
+    "Visit us"
+  ],
   "navAria": "Main",
   "zone": "Deliver to [delivery area]",
   "zoneAria": "Choose delivery area",
@@ -32,10 +40,22 @@
   "bundleContents": "[contents: to confirm]",
   "valuesKicker": "What we stand for",
   "values": [
-    ["Every morning", "Fresh bread before the street wakes up. Daily, without exception."],
-    ["Still here", "On the same square since the 1950s. We earn trust by staying."],
-    ["Made by hand", "Real bakers, real ovens, recipes kept the old way."],
-    ["For the neighbourhood", "Fair prices and familiar faces for Heliopolis families."]
+    [
+      "Every morning",
+      "Fresh bread before the street wakes up. Daily, without exception."
+    ],
+    [
+      "Still here",
+      "On the same square since the 1950s. We earn trust by staying."
+    ],
+    [
+      "Made by hand",
+      "Real bakers, real ovens, recipes kept the old way."
+    ],
+    [
+      "For the neighbourhood",
+      "Fair prices and familiar faces for Heliopolis families."
+    ]
   ],
   "storyKicker": "Our story",
   "storyTitle": "On the same square since the 1950s",
@@ -51,17 +71,68 @@
   "talabat": "Order on Talabat",
   "map": "Map of Mahkama Square",
   "footShop": "Shop",
-  "footShopLinks": ["Menu", "Ramadan & Eid", "Desserts"],
+  "footShopLinks": [
+    "Menu",
+    "Ramadan & Eid",
+    "Desserts"
+  ],
   "footVenus": "Venus",
-  "footVenusLinks": ["Our story", "Visit us", "Account"],
+  "footVenusLinks": [
+    "Our story",
+    "Visit us",
+    "Account"
+  ],
   "alsoTalabat": "Also on Talabat",
   "copy": "© Venus Bakery & Café",
   "crestAria": "Venus, Heliopolis",
-  "tabs": ["Home", "Menu", "Bag", "More"],
+  "tabs": [
+    "Home",
+    "Menu",
+    "Bag",
+    "More"
+  ],
   "tabsAria": "Navigation",
   "price": "[EGP __]",
   "each": "Each",
   "perBag": "Per bag",
   "packOf": "Pack of {n}",
-  "approxGrams": "~{g} g"
+  "approxGrams": "~{g} g",
+  "crumbAria": "Breadcrumb",
+  "crumbHome": "Home",
+  "menuTitle": "Menu",
+  "all": "All of the menu",
+  "railFor": "For you",
+  "menuTabs": [
+    "Menu",
+    "Previous",
+    "Favourites"
+  ],
+  "searchPh": "Search fino, croissant, maamoul",
+  "searchLabel": "Search the menu",
+  "filters": [
+    "Packs ~250 g",
+    "Available now"
+  ],
+  "filtersAria": "Filters",
+  "sortLabel": "Sort",
+  "sortOpts": [
+    "Suggested",
+    "Name"
+  ],
+  "noResults": "Nothing by that name. Try fino or croissant.",
+  "varAria": "Flavour",
+  "fillAria": "Filling",
+  "fillOpts": [
+    "Topped",
+    "Stuffed"
+  ],
+  "flavours": "{n} flavours",
+  "qtyLabel": "Quantity",
+  "addBag": "Add to bag",
+  "added": "Added to your bag.",
+  "viewBag": "View bag",
+  "ingredients": "Ingredients",
+  "allergens": "Allergens",
+  "toConfirm": "[to confirm]",
+  "pairsTitle": "Goes well with"
 }

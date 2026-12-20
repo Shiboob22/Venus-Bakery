@@ -3,7 +3,10 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { otherLocale, type Product } from '@/data/catalog';
+import { useState } from 'react';
+import { familyOf, otherLocale, productById, type Product } from '@/data/catalog';
+import { flavours } from '@/lib/variants';
+import { VariantPicker } from './VariantPicker';
 import { money } from '@/lib/format';
 import { useBag } from './BagProvider';
 import { AddStepper } from './AddStepper';
@@ -64,6 +67,37 @@ export function BundleCard({ id }: { id: string }) {
           <AddStepper lineKey={`bundle-${id}`} name={name} wide />
         </div>
       </div>
+    </article>
+  );
+}
+
+/** Menu grid card: square photo on sand, flavour chips for families, unit, price, Add/stepper. */
+export function MenuCard({ product }: { product: Product }) {
+  const t = useTranslations();
+  const locale = useLocale() as Locale;
+  const other = otherLocale(locale);
+  const unit = useUnit();
+  const family = familyOf[product.id];
+  const [id, setId] = useState(product.id);
+  const p = productById[id];
+  const name = p[locale];
+
+  return (
+    <article className={styles.menuCard}>
+      <div className={`${styles.menuPhoto} zoom`}>
+        <Photo label={name} sizes="(max-width: 1023px) 50vw, 280px" />
+        {family ? <span className={styles.tag}>{t('flavours', { n: flavours(family).length })}</span> : null}
+      </div>
+      <div className={styles.names}>
+        <h3 className={styles.name}><Link href={`/menu/${p.id}`}>{name}</Link></h3>
+        <span lang={other} className={styles.alt}>{p[other]}</span>
+      </div>
+      {family ? <VariantPicker family={family} currentId={id} onPick={setId} /> : null}
+      <div className={styles.menuRow}>
+        <span className={styles.unit}>{unit(p)}</span>
+        <span className={styles.price}><bdi>{money(p.price, locale)}</bdi></span>
+      </div>
+      <AddStepper lineKey={p.id} name={name} />
     </article>
   );
 }
