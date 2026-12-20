@@ -1,0 +1,30 @@
+.page { padding-block: 44px 112px; display: flex; justify-content: center; min-height: 60vh; }
+.card { width: min(100%, 760px); background: var(--sand); }
+.band { min-height: 96px; padding: 16px 20px; background: var(--sand) url(/brand/pattern-on-sand.svg); background-size: 360px 112px; display: flex; align-items: center; justify-content: center; }
+.slogan { background: var(--sand); padding: 4px 16px; font-family: var(--font-fraunces), serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-size: 26px; color: var(--crust); text-align: center; }
+:global([lang='ar']) .slogan { font-family: var(--font-ruqaa), serif; font-size: 30px; }
+@media (max-width: 1023px) { .slogan { font-size: 20px; } :global([lang='ar']) .slogan { font-size: 24px; } }
+.body { padding: 32px clamp(20px, 5vw, 56px) 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.check { width: 64px; height: 64px; border-radius: 50%; background: var(--teal); color: var(--flour); display: flex; align-items: center; justify-content: center; }
+.title { margin: 0; }
+.receipt {
+  width: min(100%, 420px); background: var(--flour); color: var(--ink); padding: 28px 24px 36px; text-align: start;
+  display: flex; flex-direction: column; gap: 14px; font-size: 15px; font-variant-numeric: tabular-nums;
+  /* Torn-paper zigzag along the bottom edge. */
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9px repeat-x;
+}
+.lockup { align-self: center; }
+.lockup svg { width: 150px; height: auto; display: block; }
+.addr { text-align: center; color: var(--cocoa); font-size: 13px; }
+.dash { border-top: 1px dashed var(--cocoa); }
+.dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.dl div, .row { display: flex; justify-content: space-between; gap: 12px; }
+.dl dt { color: var(--cocoa); }
+.dl dd { margin: 0; font-weight: 600; }
+.strong { font-weight: 600; }
+.next { margin: 16px 0 0; font-size: 20px; font-weight: 600; }
+.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; text-align: start; max-width: 480px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; }
+.n { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid var(--teal); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.none { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }

@@ -57,7 +57,7 @@ export function ProductView({ id }: { id: string }) {
               <output aria-live="polite">{qty}</output>
               <button type="button" aria-label={t('inc')} onClick={() => setQty(qty + 1)}>+</button>
             </div>
-            <button type="button" className={`btn btn-primary ${styles.addBtn}`} onClick={() => { add(p.id, qty); setAdded(true); }}>
+            <button type="button" className={`btn btn-primary ${styles.addBtn}`} onClick={() => setAdded(add(p.id, qty))}>
               {t('addBag')} · <bdi>{money(p.price * qty, locale)}</bdi>
             </button>
           </div>

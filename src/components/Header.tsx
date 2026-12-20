@@ -7,6 +7,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { otherLocale } from '@/data/catalog';
 import { useBag } from './BagProvider';
+import { useZoneLabel } from './ZoneDialog';
 import { Icon } from './Icon';
 import styles from './Header.module.css';
 
@@ -42,13 +43,14 @@ function LangToggle() {
   return <Suspense fallback={<LangLink />}><LangWithQuery /></Suspense>;
 }
 
-// shortcut: the zone picker arrives in build step 6; until then the pill does nothing.
 function ZonePill({ full }: { full?: boolean }) {
   const t = useTranslations();
+  const { openZone } = useBag();
+  const label = useZoneLabel();
   return (
-    <button type="button" aria-label={t('zoneAria')} className={`${styles.zone} ${full ? styles.zoneFull : ''}`}>
+    <button type="button" aria-label={t('zoneAria')} onClick={openZone} className={`${styles.zone} ${full ? styles.zoneFull : ''}`}>
       <Icon name="pin" size={18} />
-      <span className={styles.zoneLabel}>{t('zone')}</span>
+      <span className={styles.zoneLabel}>{label}</span>
       <Icon name="chevron" size={16} />
     </button>
   );

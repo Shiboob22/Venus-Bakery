@@ -40,3 +40,20 @@ test('stacking keeps one card per family', () => {
   assert.equal(stacked.filter((p) => familyOf[p.id] === familyOf['rusks-plain']).length, 1);
   assert.ok(stacked.some((p) => p.id === 'fino'));
 });
+
+import { checkoutErrors, subtotal } from './order.ts';
+
+test('checkout validation', () => {
+  const ok = { name: 'Mona', phone: '010 1234 5678', area: 'a', street: '41 St', flat: '3' };
+  assert.deepEqual(checkoutErrors(ok, 'delivery'), {});
+  assert.equal(checkoutErrors({ ...ok, phone: '0101234567' }, 'delivery').phone, 'errPhoneFmt');
+  assert.equal(checkoutErrors({ ...ok, phone: ' ' }, 'delivery').phone, 'errPhone');
+  // Pickup needs no address.
+  assert.deepEqual(checkoutErrors({ ...ok, area: '', street: '', flat: '' }, 'pickup'), {});
+  assert.deepEqual(Object.keys(checkoutErrors({ ...ok, area: '', street: ' ', flat: '' }, 'delivery')).sort(), ['area', 'flat', 'street']);
+});
+
+test('subtotal skips unpriced lines', () => {
+  const prices: Record<string, number> = { fino: 17.5 };
+  assert.equal(subtotal({ fino: 2, 'bundle-b1': 1 }, (k) => prices[k]), 35);
+});

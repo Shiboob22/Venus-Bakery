@@ -100,6 +100,7 @@ input::placeholder, textarea::placeholder { color: var(--cocoa); opacity: 1; }
 .btn-secondary { background: transparent; color: var(--crust); border-color: var(--crust); }
 .btn-secondary:hover { background: var(--sand); color: var(--crust); }
 .btn .icon { width: 18px; height: 18px; }
+.btn:disabled { background: var(--sand); color: var(--cocoa); cursor: not-allowed; }
 
 /* Arrows point forward in the reading direction */
 [dir='rtl'] .flip { transform: scaleX(-1); }

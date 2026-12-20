@@ -7,6 +7,8 @@ import { routing } from '@/i18n/routing';
 import { BagProvider } from '@/components/BagProvider';
 import { Header } from '@/components/Header';
 import { TabBar } from '@/components/TabBar';
+import { BagDrawer } from '@/components/BagDrawer';
+import { ZoneDialog } from '@/components/ZoneDialog';
 import { Footer } from '@/components/Footer';
 import { Logo } from '@/components/Logo';
 import '../globals.css';
@@ -44,6 +46,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <main>{children}</main>
             <Footer />
             <TabBar />
+            <BagDrawer />
+            <ZoneDialog />
           </BagProvider>
         </NextIntlClientProvider>
       </body>

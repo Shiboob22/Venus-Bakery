@@ -1,6 +1,7 @@
 import data from './catalog.json';
 import type { Locale } from '@/i18n/routing';
 import { buildFamilies, type Family } from '@/lib/variants';
+import { isolate } from '@/lib/format';
 
 export type Category = { id: string; ar: string; en: string; bloom?: boolean };
 export type Product = {
@@ -18,3 +19,7 @@ export const otherLocale = (l: Locale): Locale => (l === 'ar' ? 'en' : 'ar');
 
 export const families = buildFamilies(products);
 export const familyOf: Record<string, Family> = Object.fromEntries(families.flatMap((f) => f.variants.map((v) => [v.id, f])));
+export const zones = isolate(data.zones) as Record<string, string>;
+export const slots = isolate(data.slots) as string[];
+/** Unit price of a bag line; bundles and gift boxes are unpriced for now. */
+export const priceOf = (key: string): number | undefined => productById[key]?.price;
