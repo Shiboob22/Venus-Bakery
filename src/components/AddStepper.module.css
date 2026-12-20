@@ -1,0 +1,33 @@
+.add {
+  height: 44px;
+  border-radius: 4px;
+  border: 1px solid var(--crust);
+  background: transparent;
+  color: var(--crust);
+  font: 500 15px/1 var(--font-readex), sans-serif;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+.add:hover { background: var(--flour); }
+.wide { min-width: 120px; padding: 0 20px; }
+
+.stepper {
+  height: 44px;
+  border-radius: 4px;
+  background: var(--crust);
+  color: var(--flour);
+  display: flex;
+  align-items: center;
+  animation: vIn 200ms ease;
+}
+.wideStep { min-width: 132px; }
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--flour);
+  font: 20px/1 var(--font-readex), sans-serif;
+  cursor: pointer;
+}
+.stepper span { flex: 1; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }

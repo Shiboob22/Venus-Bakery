@@ -1,0 +1,5 @@
+.logo { display: block; flex: none; direction: ltr; }
+.logo svg { display: block; width: 100%; height: 100%; }
+.logo [font-family='Fraunces'] { font-family: var(--font-fraunces); }
+.logo [font-family='Aref Ruqaa'] { font-family: var(--font-ruqaa); }
+.logo [font-family='Readex Pro'] { font-family: var(--font-readex); }

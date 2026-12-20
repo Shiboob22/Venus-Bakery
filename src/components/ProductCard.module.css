@@ -1,0 +1,15 @@
+.card { background: var(--sand); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.photo { position: relative; aspect-ratio: 1 / 1; background: var(--flour); }
+.names { display: flex; flex-direction: column; gap: 1px; }
+.name { margin: 0; font-size: var(--fs-card); font-weight: 600; line-height: 1.4; }
+.name a { color: var(--ink); text-decoration: none; }
+.name a:hover { color: var(--ink); text-decoration: underline; }
+.alt { font-size: var(--fs-meta); color: var(--cocoa); line-height: 1.4; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.unit { display: flex; align-items: center; gap: 10px; font-size: var(--fs-meta); color: var(--cocoa); }
+.price { font-size: var(--fs-price); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bundle { background: var(--sand); display: flex; flex-direction: column; }
+.bundlePhoto { position: relative; aspect-ratio: 4 / 3; background: var(--flour); margin: 16px 16px 0; }
+.bundleBody { padding: 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
+.bundleFoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
