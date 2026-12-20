@@ -17,8 +17,8 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
 
   // Both slogan lines always show; the current language goes first (and larger, via the type scale).
   const lines = [
-    <span key="ar" lang="ar" className={styles.heroAr}>صباحك لسة فينوس</span>,
-    <span key="en" lang="en" className={styles.heroEn}><bdi>Your morning, still Venus.</bdi></span>,
+    <span key="ar" lang="ar" data-intro-hero="ar" data-intro-hide="" className={styles.heroAr}>صباحك لسة فينوس</span>,
+    <span key="en" lang="en" data-intro-hero="en" data-intro-hide="" className={styles.heroEn}><bdi>Your morning, still Venus.</bdi></span>,
   ];
 
   return (
@@ -27,7 +27,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <div className={styles.heroText}>
           <div className={styles.heroHead}>
             <h1 id="hero-title" className={styles.heroTitle}>{locale === 'ar' ? lines : lines.reverse()}</h1>
-            <span className={`kicker ${styles.since}`}>{t('introSince')}</span>
+            <span data-intro-since="" data-intro-hide="" className={`kicker ${styles.since}`}>{t('introSince')}</span>
           </div>
           <div className={styles.heroBody}>
             <p className={styles.proof}>{t('proof')}</p>

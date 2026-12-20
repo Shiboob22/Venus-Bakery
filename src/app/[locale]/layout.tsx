@@ -10,6 +10,8 @@ import { TabBar } from '@/components/TabBar';
 import { BagDrawer } from '@/components/BagDrawer';
 import { ZoneDialog } from '@/components/ZoneDialog';
 import { Motion, type DoorNames } from '@/components/Motion';
+import { Intro } from '@/components/Intro';
+import { INTRO_SCRIPT } from '@/components/intro';
 import { Suspense } from 'react';
 import { Footer } from '@/components/Footer';
 import { Logo } from '@/components/Logo';
@@ -49,7 +51,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   };
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={`${readex.variable} ${fraunces.variable} ${ruqaa.variable}`}>
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={`${readex.variable} ${fraunces.variable} ${ruqaa.variable}`} suppressHydrationWarning>
+      {/* suppressHydrationWarning: the intro script below may set data-intro before React hydrates. */}
+      <head><script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} /></head>
       <body>
         <NextIntlClientProvider>
           <BagProvider>
@@ -60,6 +64,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <BagDrawer />
             <ZoneDialog />
             <Suspense><Motion names={doorNames} /></Suspense>
+            <Intro />
           </BagProvider>
         </NextIntlClientProvider>
       </body>

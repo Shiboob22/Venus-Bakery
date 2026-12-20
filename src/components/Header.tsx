@@ -75,7 +75,7 @@ export function Header({ logo }: { logo: React.ReactNode }) {
         <div role="note" className={styles.announce}>{t('announce')}</div>
         <div className={styles.row}>
           <div className={styles.start}>
-            <Link href="/" aria-label={t('homeAria')} className={styles.home}>{logo}</Link>
+            <Link href="/" aria-label={t('homeAria')} data-intro-hide="" className={styles.home}>{logo}</Link>
             <nav aria-label={t('navAria')} className={styles.nav}>
               {NAV.map((n, i) => {
                 const on = isActive(pathname, n.match);
@@ -108,7 +108,7 @@ export function Header({ logo }: { logo: React.ReactNode }) {
       </div>
       <header className={`${styles.header} mob-only`}>
         <div className={styles.mrow}>
-          <Link href="/" aria-label={t('homeAria')} className={styles.home}>{logo}</Link>
+          <Link href="/" aria-label={t('homeAria')} data-intro-hide="" className={styles.home}>{logo}</Link>
           <span className={styles.spacer} />
           <LangToggle />
           <Link href="/menu?search=1" aria-label={t('searchAria')} className={styles.iconBtn}><Icon name="search" /></Link>
