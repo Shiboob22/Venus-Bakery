@@ -12,7 +12,7 @@
 .start { display: flex; align-items: center; gap: 32px; }
 .home { display: block; flex: none; }
 .home > span { width: 168px; height: 50px; }
-.nav { display: flex; gap: 26px; }
+.nav { position: relative; display: flex; gap: 26px; }
 .nav a {
   font-size: 15px;
   font-weight: 500;
@@ -23,6 +23,11 @@
   border-bottom: 2px solid transparent;
 }
 .nav a:hover, .nav .navOn { border-bottom-color: var(--teal); color: var(--crust); }
+/* With motion on, a single ink line slides between links instead of per-link borders. */
+:global(:root[data-motion]) .nav .navOn { border-bottom-color: transparent; }
+.ink { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--teal); opacity: 0; pointer-events: none; }
+/* Scroll progress: filled by the motion layer (bloom → ember → crust). */
+.progress { position: absolute; inset-inline: 0; bottom: -1px; height: 3px; background: var(--bloom); transform: scaleX(0); pointer-events: none; }
 .end { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
 
 .iconBtn {

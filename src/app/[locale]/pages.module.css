@@ -21,8 +21,16 @@
 .storyHead h1, .storyHead p { margin: 0; }
 .storyHead p { max-width: 640px; font-size: 18px; }
 .storyHero { position: relative; overflow: hidden; height: clamp(260px, calc(177px + 21.33vw), 484px); background: var(--sand); }
-/* Archive photos only; the sand placeholder stays sand. */
-img.sepia { filter: sepia(.45) contrast(.95); }
+.yearsStick { position: sticky; top: 140px; z-index: 5; height: 0; display: flex; justify-content: flex-end; padding-inline: var(--gutter); pointer-events: none; }
+.years {
+  margin-top: 20px; height: 52px; padding: 0 16px; border-radius: 999px; background: var(--flour); box-shadow: inset 0 0 0 1px var(--crust);
+  display: flex; align-items: center; font-family: var(--font-fraunces), serif; font-weight: 700; font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  font-size: 26px; line-height: 1; color: var(--crust); font-variant-numeric: lining-nums;
+}
+.reel { display: block; height: 1em; overflow: hidden; width: .6em; text-align: center; }
+.reel > span { display: flex; flex-direction: column; transition: translate 750ms cubic-bezier(.65,0,.25,1); }
+.reel > span > span { display: block; height: 1em; line-height: 1; }
+@media (max-width: 1023px) { .yearsStick { top: 76px; } .years { height: 44px; font-size: 20px; } }
 .chapter { padding-top: var(--section); padding-inline: var(--gutter); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: clamp(24px, calc(9.1px + 3.81vw), 64px); align-items: center; }
 .chapterText { display: flex; flex-direction: column; gap: 14px; }
 .chapterText h2, .chapterText p { margin: 0; }

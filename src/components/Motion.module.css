@@ -1,0 +1,25 @@
+.fly { position: fixed; left: 0; top: 0; width: 34px; height: 34px; z-index: 90; opacity: 0; pointer-events: none; }
+
+/* Page doors: two crust halves meet in the middle, show where you're going, then part. */
+.doors { position: fixed; inset: 0; z-index: 95; overflow: hidden; touch-action: none; direction: ltr; }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; background: var(--crust); }
+.l { left: 0; transform: translateX(-100%); }
+.r { right: 0; transform: translateX(100%); }
+.closed .door { transform: none; }
+.closed [data-dc] { opacity: 1; }
+/* Each half holds a full-width copy, so the content reads as one across the seam. */
+.doorInner { position: absolute; top: 0; bottom: 0; width: 200%; padding: 0 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.l .doorInner { left: 0; }
+.r .doorInner { right: 0; }
+.mark { display: block; width: 96px; height: 96px; opacity: 0; }
+.pri, .sec { display: block; opacity: 0; font-weight: 700; font-variation-settings: 'SOFT' 100, 'WONK' 0; color: var(--flour); text-wrap: balance; }
+.ar { font-family: var(--font-ruqaa), serif; line-height: 1.45; }
+.en { font-family: var(--font-fraunces), serif; line-height: 1.05; }
+.pri.ar { font-size: 76px; } .pri.en { font-size: 68px; }
+.sec.ar { font-size: 28px; line-height: 1.3; } .sec.en { font-size: 30px; line-height: 1.6; }
+@media (max-width: 1023px) {
+  .doorInner { gap: 12px; }
+  .mark { width: 72px; height: 72px; }
+  .pri.ar { font-size: 44px; } .pri.en { font-size: 40px; }
+  .sec.ar { font-size: 20px; } .sec.en { font-size: 22px; }
+}

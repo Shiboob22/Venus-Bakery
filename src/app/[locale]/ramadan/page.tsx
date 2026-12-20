@@ -24,7 +24,7 @@ export default async function RamadanPage({ params }: PageProps<'/[locale]/ramad
           {/* shortcut: Eid kahk/ghorayeba aren't in the menu data yet, so this goes to the menu; point it at the Eid items once they exist. */}
           <div><Link href="/menu" className="btn btn-primary">{t('rCta')}</Link></div>
         </div>
-        <div className={styles.heroPhoto}><Photo label={t('rPhoto')} sizes="(max-width: 1120px) 100vw, 50vw" priority /></div>
+        <div data-px="" className={styles.heroPhoto}><Photo label={t('rPhoto')} sizes="(max-width: 1120px) 100vw, 50vw" priority /></div>
       </section>
 
       <section aria-labelledby="r-dates" className={styles.dates}>
@@ -40,12 +40,12 @@ export default async function RamadanPage({ params }: PageProps<'/[locale]/ramad
           <h2 id="r-kilo" className="display h2">{t('kiloTitle')}</h2>
           <p className="pretty">{t('kiloSub')}</p>
         </div>
-        <div className={`strip ${home.kilo}`}>{featured.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        <div data-proof="" className={`strip ${home.kilo}`}>{featured.map((p) => <ProductCard key={p.id} product={p} />)}</div>
       </section>
 
       <section aria-labelledby="r-gifts" className={home.section}>
         <h2 id="r-gifts" className={`display h2 gutter ${home.title}`}>{t('rGifts')}</h2>
-        <div className={`strip ${home.bundles}`}>{gifts.map((id) => <BundleCard key={id} id={id} gift />)}</div>
+        <div data-proof="" className={`strip ${home.bundles}`}>{gifts.map((id) => <BundleCard key={id} id={id} gift />)}</div>
       </section>
 
       <section className={styles.custom}>

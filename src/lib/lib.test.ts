@@ -57,3 +57,18 @@ test('subtotal skips unpriced lines', () => {
   const prices: Record<string, number> = { fino: 17.5 };
   assert.equal(subtotal({ fino: 2, 'bundle-b1': 1 }, (k) => prices[k]), 35);
 });
+
+import { arcFrames, crustColor, needleFrames } from './motion.ts';
+
+test('motion helpers', () => {
+  assert.equal(crustColor(0), 'rgb(242,201,168)');
+  assert.equal(crustColor(0.6), 'rgb(227,135,75)');
+  assert.equal(crustColor(1), 'rgb(110,58,31)');
+  const f = arcFrames({ x: 0, y: 500 }, { x: 400, y: 20 }, 34);
+  assert.equal(f[0].transform, 'translate(-17px, 483px) scale(0.6)');
+  assert.equal(f.at(-1)!.transform, 'translate(383px, 3px) scale(0.35)');
+  assert.equal(f.at(-1)!.opacity, 0);
+  const n = needleFrames(-150, -90);
+  assert.equal(n[1].rotate, '-72deg'); // overshoots past -90 by 30% of the 60° swing
+  assert.equal(n.at(-1)!.rotate, '-90deg');
+});

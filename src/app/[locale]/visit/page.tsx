@@ -26,7 +26,7 @@ export default async function VisitPage({ params }: PageProps<'/[locale]/visit'>
             <a href={site.instagram}><span>{t('instagram')}</span> <bdi>@venusbakerycafe</bdi></a>
           </div>
         </div>
-        <div className={styles.heroPhoto}><Photo label={t('shopfront')} sizes="(max-width: 1120px) 100vw, 50vw" priority /></div>
+        <div data-px="" className={styles.heroPhoto}><Photo label={t('shopfront')} sizes="(max-width: 1120px) 100vw, 50vw" priority /></div>
       </section>
 
       <section className={styles.visitGrid}>

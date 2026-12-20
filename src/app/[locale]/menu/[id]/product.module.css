@@ -18,7 +18,7 @@
 .qty button { width: 52px; height: 100%; border: 0; background: none; color: var(--crust); font-size: 22px; cursor: pointer; }
 .qty button:disabled { opacity: .4; cursor: not-allowed; }
 .qty output { min-width: 28px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-.addBtn { flex: 1; min-width: 220px; height: 52px; }
+.addBtn { transform-origin: 50% 100%;  flex: 1; min-width: 220px; height: 52px; }
 .status { display: flex; align-items: center; gap: 12px; min-height: 0; }
 .status:empty { display: none; }
 
@@ -33,7 +33,7 @@
 @media (max-width: 1023px) {
   .page { padding-block: 16px 64px; }
   .top { grid-template-columns: 1fr; gap: 24px; }
-  .addBtn { min-width: 0; }
+  .addBtn { transform-origin: 50% 100%;  min-width: 0; }
   .pairs { margin-top: 56px; }
   .pairGrid { display: flex; }
   .pairGrid > * { flex: 0 0 64%; }

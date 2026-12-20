@@ -1,8 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
-import { Link, useRouter } from '@/i18n/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { navigate } from '@/components/Motion';
+import { Link } from '@/i18n/navigation';
+import { useRouter } from 'next/navigation';
 import { priceOf, slots, zones } from '@/data/catalog';
 import { site } from '@/data/site';
 import { checkoutErrors, subtotal, type Form } from '@/lib/order';
@@ -15,6 +17,7 @@ import styles from './checkout.module.css';
 /** Guest checkout. shortcut: the order is only saved in this browser; wire a real order API before launch. */
 export function CheckoutView() {
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
   const { bag, zone, fulfil, setFulfil, setOpen, place } = useBag();
   const line = useLine();
@@ -62,7 +65,7 @@ export function CheckoutView() {
     }
     setPlaced(true);
     place({ id: String(Date.now()), at: new Date().toISOString(), bag, fulfil, area: delivery ? f.area : '', day, eidDate, slot, sub: subtotal(bag, priceOf) });
-    router.push('/order');
+    navigate(router, locale === 'ar' ? '/order' : '/en/order');
   };
 
   const field = (k: 'name' | 'phone' | 'street' | 'flat', label: string, extra: React.InputHTMLAttributes<HTMLInputElement>) => (
@@ -74,7 +77,7 @@ export function CheckoutView() {
     </div>
   );
   const step = (n: number, isDone: boolean) => (
-    <span aria-hidden className={styles.step} data-done={isDone || undefined}>{isDone ? <Icon name="check" size={16} /> : n}</span>
+    <span aria-hidden className={styles.step} data-done={isDone || undefined} style={{ ['--d' as string]: `${Math.max(0, n - 3) * 110}ms` }}>{isDone ? <Icon name="check" size={16} /> : n}</span>
   );
 
   return (

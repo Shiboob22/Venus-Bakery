@@ -26,6 +26,10 @@
 .on, .on:hover { color: var(--crust); }
 .ink { position: absolute; top: 0; inset-inline: 28%; height: 3px; background: transparent; }
 .on .ink { background: var(--teal); }
+@media (prefers-reduced-motion: no-preference) {
+  .on .ink { animation: inkIn 520ms 380ms cubic-bezier(.2,.7,.2,1) backwards; }
+}
+@keyframes inkIn { from { scale: 0 1; } }
 .icon { position: relative; width: 24px; height: 24px; }
 .badge {
   position: absolute;

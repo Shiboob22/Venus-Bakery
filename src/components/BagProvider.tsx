@@ -72,6 +72,8 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
       save(KEY, next);
       return next;
     });
+    // The motion layer flies the mark to the bag.
+    if (delta > 0) window.dispatchEvent(new Event('venus:add'));
   }, []);
 
   const add = useCallback((key: string, delta: number) => {

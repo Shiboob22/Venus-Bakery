@@ -2,7 +2,9 @@
 
 import { useCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link, useRouter } from '@/i18n/navigation';
+import { Link } from '@/i18n/navigation';
+import { useRouter } from 'next/navigation';
+import { navigate } from './Motion';
 import type { Locale } from '@/i18n/routing';
 import { priceOf } from '@/data/catalog';
 import { money } from '@/lib/format';
@@ -43,6 +45,7 @@ export function Totals({ bag }: { bag: Record<string, number> }) {
 
 export function BagDrawer() {
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
   const { bag, open, setOpen, add } = useBag();
   const close = useCallback(() => setOpen(false), [setOpen]);
@@ -96,7 +99,7 @@ export function BagDrawer() {
               <div className={styles.foot}>
                 <FulfilToggle />
                 <Totals bag={bag} />
-                <button type="button" className={`btn btn-primary ${styles.full}`} onClick={() => { close(); router.push('/checkout'); }}>{t('checkout')}</button>
+                <button type="button" className={`btn btn-primary ${styles.full}`} onClick={() => { close(); navigate(router, locale === 'ar' ? '/checkout' : '/en/checkout'); }}>{t('checkout')}</button>
               </div>
             </>
           )}

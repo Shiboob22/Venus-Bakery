@@ -9,6 +9,8 @@ import { Header } from '@/components/Header';
 import { TabBar } from '@/components/TabBar';
 import { BagDrawer } from '@/components/BagDrawer';
 import { ZoneDialog } from '@/components/ZoneDialog';
+import { Motion, type DoorNames } from '@/components/Motion';
+import { Suspense } from 'react';
 import { Footer } from '@/components/Footer';
 import { Logo } from '@/components/Logo';
 import '../globals.css';
@@ -36,6 +38,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Door titles in both languages: the doors show the destination in its language plus the other.
+  const [ar, en] = await Promise.all([getTranslations({ locale: 'ar' }), getTranslations({ locale: 'en' })]);
+  const pair = (f: (t: typeof ar) => string) => ({ ar: f(ar), en: f(en) });
+  const doorNames: DoorNames = {
+    home: pair((t) => t('crumbHome')), menu: pair((t) => t('menuTitle')),
+    previous: pair((t) => (t.raw('menuTabs') as string[])[1]), favs: pair((t) => (t.raw('menuTabs') as string[])[2]),
+    checkout: pair((t) => t('coTitle')), order: pair((t) => t('cfTitle')), ramadan: pair((t) => t('rTitle')),
+    story: pair((t) => t('storyKicker')), visit: pair((t) => t('visitKicker')), account: pair((t) => t('accTitle')), more: pair((t) => t('moreTitle')),
+  };
 
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={`${readex.variable} ${fraunces.variable} ${ruqaa.variable}`}>
@@ -48,6 +59,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <TabBar />
             <BagDrawer />
             <ZoneDialog />
+            <Suspense><Motion names={doorNames} /></Suspense>
           </BagProvider>
         </NextIntlClientProvider>
       </body>

@@ -15,6 +15,11 @@
   display: flex; align-items: center; justify-content: center; font-size: 14px; transition: background 300ms ease, color 300ms ease;
 }
 .step[data-done] { background: var(--teal); color: var(--flour); }
+/* A step pops when it completes; steps 3–5 complete together, so they stagger. */
+@media (prefers-reduced-motion: no-preference) {
+  .step[data-done] { animation: pop 480ms cubic-bezier(.3,0,.2,1) var(--d, 0ms) backwards; }
+}
+@keyframes pop { 0% { scale: .5; } 55% { scale: 1.2; } 100% { scale: 1; } }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 500; }
 .label { font-size: 15px; font-weight: 500; }

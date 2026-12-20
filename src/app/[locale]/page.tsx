@@ -38,7 +38,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
             <Link href="/menu" className="btn btn-secondary">{t('seeMenu')}</Link>
           </div>
         </div>
-        <div className={styles.heroPhoto}>
+        <div data-px="" className={styles.heroPhoto}>
           <Photo src="/photos/home-hero.webp" label={t('heroPhoto')} sizes="(max-width: 1120px) 100vw, 50vw" priority />
         </div>
       </section>
@@ -66,14 +66,14 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
           <h2 id="kilo-title" className="display h2">{t('kiloTitle')}</h2>
           <p className="pretty">{t('kiloSub')}</p>
         </div>
-        <div className={`strip ${styles.kilo}`}>
+        <div data-proof="" className={`strip ${styles.kilo}`}>
           {featured.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </section>
 
       <section aria-labelledby="bundle-title" className={styles.section}>
         <h2 id="bundle-title" className={`display h2 gutter ${styles.title}`}>{t('bundlesTitle')}</h2>
-        <div className={`strip ${styles.bundles}`}>
+        <div data-proof="" className={`strip ${styles.bundles}`}>
           {bundles.map((id) => <BundleCard key={id} id={id} />)}
         </div>
       </section>
@@ -82,7 +82,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
 
       <section aria-labelledby="story-title" className={`${styles.section} ${styles.split} ${styles.story}`}>
         <div className={styles.archive}>
-          <div className={styles.archivePhoto}><Photo label={t('storyPhoto')} /></div>
+          <div data-sepia="" className={styles.archivePhoto}><Photo label={t('storyPhoto')} /></div>
         </div>
         <div className={styles.storyText}>
           <span className="kicker">{t('storyKicker')}</span>

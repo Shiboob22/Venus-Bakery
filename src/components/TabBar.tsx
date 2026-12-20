@@ -28,7 +28,7 @@ export function TabBar() {
         const inner = (
           <>
             <span className={styles.ink} />
-            <span className={styles.icon}>
+            <span data-tabicon="" className={styles.icon}>
               <Icon name={tab.icon} size={24} />
               {tab.key === 'bag' ? <BagBadge className={styles.badge} /> : null}
             </span>
@@ -37,9 +37,9 @@ export function TabBar() {
         );
         const cls = `${styles.tab} ${on ? styles.on : ''}`;
         return tab.href ? (
-          <Link key={tab.key} href={tab.href} aria-current={on ? 'page' : undefined} className={cls}>{inner}</Link>
+          <Link key={tab.key} href={tab.href} data-tab={tab.key} aria-current={on ? 'page' : undefined} className={cls}>{inner}</Link>
         ) : (
-          <button key={tab.key} type="button" className={cls} data-bagtarget="" onClick={() => setOpen(true)}>{inner}</button>
+          <button key={tab.key} type="button" className={cls} data-tab={tab.key} data-bagtarget="" onClick={() => setOpen(true)}>{inner}</button>
         );
       })}
     </nav>

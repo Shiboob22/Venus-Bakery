@@ -5,10 +5,13 @@
 :global([lang='ar']) .slogan { font-family: var(--font-ruqaa), serif; font-size: 30px; }
 @media (max-width: 1023px) { .slogan { font-size: 20px; } :global([lang='ar']) .slogan { font-size: 24px; } }
 .body { padding: 32px clamp(20px, 5vw, 56px) 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-.check { width: 64px; height: 64px; border-radius: 50%; background: var(--teal); color: var(--flour); display: flex; align-items: center; justify-content: center; }
+.check { position: relative; width: 64px; height: 64px; border-radius: 50%; background: var(--teal); color: var(--flour); display: flex; align-items: center; justify-content: center; }
+.ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--teal); opacity: 0; }
 .title { margin: 0; }
+/* The receipt prints out of this slot. */
+.slot { width: min(100%, 420px); overflow: hidden; display: flex; justify-content: center; }
 .receipt {
-  width: min(100%, 420px); background: var(--flour); color: var(--ink); padding: 28px 24px 36px; text-align: start;
+  width: 100%; background: var(--flour); color: var(--ink); padding: 28px 24px 36px; text-align: start;
   display: flex; flex-direction: column; gap: 14px; font-size: 15px; font-variant-numeric: tabular-nums;
   /* Torn-paper zigzag along the bottom edge. */
   -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9px repeat-x;

@@ -58,7 +58,7 @@ function ZonePill({ full }: { full?: boolean }) {
 
 export function BagBadge({ className }: { className: string }) {
   const { count } = useBag();
-  return count > 0 ? <span className={className}>{count}</span> : null;
+  return count > 0 ? <span data-badge="" className={className}>{count}</span> : null;
 }
 
 export function Header({ logo }: { logo: React.ReactNode }) {
@@ -85,6 +85,7 @@ export function Header({ logo }: { logo: React.ReactNode }) {
                   </Link>
                 );
               })}
+              <span data-ink="" aria-hidden className={styles.ink} />
             </nav>
           </div>
           <ZonePill />
@@ -98,6 +99,7 @@ export function Header({ logo }: { logo: React.ReactNode }) {
             </button>
           </div>
         </div>
+        <span data-progress="" aria-hidden className={styles.progress} />
       </header>
 
       {/* Mobile: announcement scrolls away; zone pill sits under the header */}
@@ -111,6 +113,7 @@ export function Header({ logo }: { logo: React.ReactNode }) {
           <LangToggle />
           <Link href="/menu?search=1" aria-label={t('searchAria')} className={styles.iconBtn}><Icon name="search" /></Link>
         </div>
+        <span data-progress="" aria-hidden className={styles.progress} />
       </header>
       <div className={`${styles.mzone} mob-only`}><ZonePill full /></div>
     </>
