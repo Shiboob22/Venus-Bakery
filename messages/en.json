@@ -215,5 +215,104 @@
   "cfNone": "No order to show yet.",
   "bundleLine": "[bundle: to confirm]",
   "giftLine": "[gift box: to confirm]",
-  "eidDate": "[Eid date]"
+  "eidDate": "[Eid date]",
+  "rKicker": "Seasonal collection",
+  "rTitle": "Ramadan & Eid",
+  "rBody": "Kahk, ghorayeba and petit four by the kilo, and gift boxes. Order ahead and collect on your day.",
+  "rCut": "Eid orders close [cut-off date]",
+  "rCta": "Order for Eid",
+  "rDatesTitle": "Order-ahead dates",
+  "rDates": [
+    [
+      "First pickup day",
+      "[date]"
+    ],
+    [
+      "Last pickup day",
+      "[date]"
+    ],
+    [
+      "Order by",
+      "[cut-off date]"
+    ]
+  ],
+  "rGifts": "Gift boxes",
+  "rCustom": "Ordering for an occasion?",
+  "rCustomCta": "Call us on [phone]",
+  "rPhoto": "Kahk trays for Eid",
+  "giftContents": "[contents: to confirm]",
+  "sTitle": "On the same square since the 1950s",
+  "sIntro": "One oven, on one square, baking every morning. This is its story so far.",
+  "chapters": [
+    [
+      "The square",
+      "Mahkama Square, Heliopolis. The shop has been on this square since the 1950s. [founding-family story: to confirm]"
+    ],
+    [
+      "The oven",
+      "The oven is lit before the street wakes up, and the bread is out before the doors open. [oven history: to confirm]"
+    ],
+    [
+      "The people",
+      "Bakers shaping dough by hand every day, and the neighbours who come in every morning. [bakers and staff: to confirm]"
+    ],
+    [
+      "Today",
+      "Still here, every morning. Families buy their morning bread here, and commuters stop on the way to work."
+    ]
+  ],
+  "milestone": "[milestone: to confirm]",
+  "bakeKicker": "Every morning",
+  "bakeTitle": "How the morning bake works",
+  "bakeNote": "[steps to confirm with the bakers]",
+  "bakeSteps": [
+    "The dough",
+    "The rise",
+    "Shaping",
+    "The oven",
+    "On the shelf"
+  ],
+  "daily": "Every day",
+  "servicesTitle": "How we can help",
+  "services": [
+    "Pickup at the counter",
+    "Delivery to [delivery area]",
+    "Also on Talabat"
+  ],
+  "instagram": "Instagram",
+  "shopfront": "Mahkama Square shopfront",
+  "accTitle": "Your account",
+  "accHello": "Hello [name].",
+  "accNote": "Orders and favourites are saved on this device.",
+  "accTabs": [
+    "Previous orders",
+    "Favourites"
+  ],
+  "reorder": "Reorder",
+  "favAdd": "Add to favourites:",
+  "favRemove": "Remove from favourites:",
+  "favEmpty": "No favourites yet. Tap the heart on anything you like.",
+  "ordersEmpty": "No orders on this device yet.",
+  "moreTitle": "More",
+  "moreAccSub": "Orders and favourites",
+  "moreGroups": [
+    [
+      "Order",
+      [
+        "Ramadan & Eid",
+        "Favourites",
+        "Previous orders"
+      ]
+    ],
+    [
+      "Venus",
+      [
+        "Our story",
+        "Visit us"
+      ]
+    ]
+  ],
+  "moreSettings": "Settings",
+  "moreLang": "Language",
+  "moreArea": "Delivery area"
 }

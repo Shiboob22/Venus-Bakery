@@ -19,6 +19,7 @@ type BagApi = {
   zone: Zone | null; zoneOpen: boolean; openZone: () => void; closeZone: () => void; confirmZone: (z: Zone) => void;
   fulfil: Fulfil; setFulfil: (f: Fulfil) => void;
   orders: Order[]; place: (o: Order) => void;
+  favs: Record<string, boolean>; toggleFav: (id: string) => void;
   /** True once browser storage has been read. */
   ready: boolean;
 };
@@ -26,6 +27,7 @@ type BagApi = {
 const KEY = 'venus-bag-v1';
 const ZONE_KEY = 'venus-zone-v1';
 const ORDERS_KEY = 'venus-orders-v1';
+const FAVS_KEY = 'venus-favs-v1';
 const BagContext = createContext<BagApi | null>(null);
 
 function load<T>(key: string, fallback: T): T {
@@ -49,6 +51,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
   const [fulfil, setFulfil] = useState<Fulfil>('delivery');
   const [orders, setOrders] = useState<Order[]>([]);
   const [ready, setReady] = useState(false);
+  const [favs, setFavs] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     setBag(load<Bag>(KEY, {}));
@@ -56,6 +59,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     if (z) { setZone(z); setFulfil(z === 'pickup' ? 'pickup' : 'delivery'); }
     const o = load<Order[]>(ORDERS_KEY, []);
     setOrders(Array.isArray(o) ? o : []);
+    setFavs(load<Record<string, boolean>>(FAVS_KEY, {}));
     setReady(true);
   }, []);
 
@@ -95,6 +99,10 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     save(KEY, {});
   }, []);
 
+  const toggleFav = useCallback((id: string) => {
+    setFavs((prev) => { const next = { ...prev }; if (next[id]) delete next[id]; else next[id] = true; save(FAVS_KEY, next); return next; });
+  }, []);
+
   const api = useMemo<BagApi>(() => ({
     bag,
     count: Object.values(bag).reduce((a, b) => a + b, 0),
@@ -102,8 +110,8 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     add, open, setOpen,
     zone, zoneOpen, openZone: () => { setPending(null); setZoneOpen(true); }, closeZone: () => { setPending(null); setZoneOpen(false); }, confirmZone,
     fulfil, setFulfil,
-    orders, place, ready,
-  }), [bag, add, open, zone, zoneOpen, confirmZone, fulfil, orders, place, ready]);
+    orders, place, ready, favs, toggleFav,
+  }), [bag, add, open, zone, zoneOpen, confirmZone, fulfil, orders, place, ready, favs, toggleFav]);
 
   return <BagContext.Provider value={api}>{children}</BagContext.Provider>;
 }

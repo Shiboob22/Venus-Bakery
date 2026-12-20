@@ -11,7 +11,7 @@ const TABS: { key: string; icon: IconName; href?: string; match: string[] }[] = 
   { key: 'home', icon: 'home', href: '/', match: [] },
   { key: 'menu', icon: 'grid', href: '/menu', match: ['/menu'] },
   { key: 'bag', icon: 'bag', match: [] },
-  { key: 'more', icon: 'more', href: '/more', match: ['/more'] },
+  { key: 'more', icon: 'more', href: '/more', match: ['/more', '/ramadan', '/story', '/visit', '/account'] },
 ];
 
 /** Mobile bottom tab bar. Active tab: crust label and a 3px teal bar on its top edge. */

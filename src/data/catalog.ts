@@ -14,6 +14,7 @@ export const products = data.products as Product[];
 export const productById = Object.fromEntries(products.map((p) => [p.id, p])) as Record<string, Product>;
 export const featured = data.featureIds.map((id) => productById[id]);
 export const bundles = data.bundles;
+export const gifts = data.gifts;
 
 export const otherLocale = (l: Locale): Locale => (l === 'ar' ? 'en' : 'ar');
 

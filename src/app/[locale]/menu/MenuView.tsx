@@ -20,7 +20,7 @@ export function MenuView() {
   const sp = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const { orders } = useBag();
+  const { orders, favs } = useBag();
 
   const tab = (TABS as readonly string[]).includes(sp.get('tab') ?? '') ? sp.get('tab')! : 'menu';
   const cat = categories.find((c) => c.id === sp.get('cat'));
@@ -43,9 +43,8 @@ export function MenuView() {
   const tabLabel = tabs[TABS.indexOf(tab as (typeof TABS)[number])];
 
   // Previous = products from orders saved in this browser.
-  // shortcut: Favourites has no heart toggle yet, so it lists nothing; add one on the product page if wanted.
   const ordered = new Set(orders.flatMap((o) => Object.keys(o.bag)));
-  let list = tab === 'menu' ? products.filter((p) => !cat || p.cat === cat.id) : tab === 'previous' ? products.filter((p) => ordered.has(p.id)) : [];
+  let list = tab === 'menu' ? products.filter((p) => !cat || p.cat === cat.id) : tab === 'previous' ? products.filter((p) => ordered.has(p.id)) : products.filter((p) => favs[p.id]);
   const tokens = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (tokens.length) list = list.filter((p) => tokens.every((w) => `${p.en} ${p.ar}`.toLowerCase().includes(w)));
   if (kilo) list = list.filter((p) => p.g);

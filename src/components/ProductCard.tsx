@@ -11,6 +11,7 @@ import { money } from '@/lib/format';
 import { useBag } from './BagProvider';
 import { AddStepper } from './AddStepper';
 import { Photo } from './Photo';
+import { Icon } from './Icon';
 import { ScaleDial } from './ScaleDial';
 import styles from './ProductCard.module.css';
 
@@ -49,22 +50,23 @@ export function ProductCard({ product: p }: { product: Product }) {
 }
 
 /** Bundle card: 4:3 photo, contents line, price and Add. Names and prices still to confirm. */
-export function BundleCard({ id }: { id: string }) {
+/** Bundle (Home) or gift box (Ramadan, on Bloom). Both are placeholders until the bakery confirms contents and prices. */
+export function BundleCard({ id, gift }: { id: string; gift?: boolean }) {
   const t = useTranslations();
-  const name = t('bundleName');
+  const name = t(gift ? 'giftLine' : 'bundleName');
   return (
-    <article className={styles.bundle}>
+    <article className={`${styles.bundle} ${gift ? styles.gift : ''}`}>
       <div className={`${styles.bundlePhoto} zoom`}>
         <Photo label={name} sizes="320px" />
       </div>
       <div className={styles.bundleBody}>
         <div className={styles.names}>
           <h3 className={styles.name}>{name}</h3>
-          <span className={styles.alt}>{t('bundleContents')}</span>
+          <span className={styles.alt}>{t(gift ? 'giftContents' : 'bundleContents')}</span>
         </div>
         <div className={styles.bundleFoot}>
           <span className={styles.price}>{t('price')}</span>
-          <AddStepper lineKey={`bundle-${id}`} name={name} wide />
+          <AddStepper lineKey={`${gift ? 'gift' : 'bundle'}-${id}`} name={name} wide />
         </div>
       </div>
     </article>
@@ -81,11 +83,16 @@ export function MenuCard({ product }: { product: Product }) {
   const [id, setId] = useState(product.id);
   const p = productById[id];
   const name = p[locale];
+  const { favs, toggleFav } = useBag();
+  const fav = !!favs[p.id];
 
   return (
     <article className={styles.menuCard}>
-      <div className={`${styles.menuPhoto} zoom`}>
-        <Photo label={name} sizes="(max-width: 1023px) 50vw, 280px" />
+      <div className={styles.menuPhoto}>
+        <div className={`zoom ${styles.fill}`}><Photo label={name} sizes="(max-width: 1023px) 50vw, 280px" /></div>
+        <button type="button" className={styles.heart} aria-pressed={fav} aria-label={`${t(fav ? 'favRemove' : 'favAdd')} ${name}`} onClick={() => toggleFav(p.id)}>
+          <Icon name="heart" size={20} />
+        </button>
         {family ? <span className={styles.tag}>{t('flavours', { n: flavours(family).length })}</span> : null}
       </div>
       <div className={styles.names}>

@@ -6,6 +6,7 @@ import { site } from '@/data/site';
 import { Icon } from '@/components/Icon';
 import { Photo } from '@/components/Photo';
 import { ProductCard, BundleCard } from '@/components/ProductCard';
+import { ValuesBand } from '@/components/ValuesBand';
 import styles from './home.module.css';
 
 export default async function Home({ params }: PageProps<'/[locale]'>) {
@@ -13,7 +14,6 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
   const t = await getTranslations();
   const locale = (await getLocale()) as Locale;
   const other = otherLocale(locale);
-  const values = t.raw('values') as [string, string][];
 
   // Both slogan lines always show; the current language goes first (and larger, via the type scale).
   const lines = [
@@ -78,18 +78,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         </div>
       </section>
 
-      <section aria-labelledby="values-title" className={styles.values}>
-        <h2 id="values-title" className={`kicker ${styles.valuesKicker}`}>{t('valuesKicker')}</h2>
-        <div className={styles.valuesGrid}>
-          {values.map(([title, body], i) => (
-            <div key={title} className={styles.value}>
-              <span className={styles.num}>{`0${i + 1}`}</span>
-              <h3 className="display h3">{title}</h3>
-              <p className="pretty">{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ValuesBand />
 
       <section aria-labelledby="story-title" className={`${styles.section} ${styles.split} ${styles.story}`}>
         <div className={styles.archive}>

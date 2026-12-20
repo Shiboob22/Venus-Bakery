@@ -1,0 +1,12 @@
+.values {
+  margin-top: var(--section);
+  background: var(--crust);
+  color: var(--flour);
+  padding: var(--section) var(--gutter);
+}
+.valuesKicker { margin: 0 0 clamp(28px, calc(20.6px + 1.905vw), 48px); color: var(--flour); }
+.valuesGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 36px 40px; }
+.value { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--flour); padding-top: 20px; }
+.value :global(.display) { color: var(--flour); }
+.value p { margin: 0; }
+.num { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
