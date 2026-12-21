@@ -19,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Arabic (RTL) is at `/` and English at `/en`. Before you commit, run all three of these; they all pass on `main`:
+English is at `/` and Arabic (RTL) at `/ar`. Before you commit, run all three of these; they all pass on `main`:
 
 ```bash
 npm run build
@@ -48,7 +48,7 @@ Run `typecheck` after `build`: the build generates the route types (`PageProps<'
 | Path | What it is |
 |---|---|
 | `messages/ar.json`, `messages/en.json` | All UI copy. `[Bracketed]` values are placeholders. Lists are read with `t.raw`. |
-| `src/i18n/` | Routing (ar default, `localePrefix: 'as-needed'`, no locale detection), the request config and the navigation helpers. |
+| `src/i18n/` | Routing (en default, `localePrefix: 'as-needed'`, no locale detection), the request config and the navigation helpers. |
 | `src/data/catalog.json`, `catalog.ts` | 8 categories, 105 products, featured ids, bundles, gift boxes, delivery zones and time slots. `priceOf(key)` gives the price of a bag line. |
 | `src/data/site.ts` | Phone, hours, Talabat, Instagram and maps links. |
 | `src/lib/format.ts` | `money`, `isolate` (wraps `[placeholders]` in bidi isolates), `searchKey` (Arabic-aware search folding) and `needleAngle`. |

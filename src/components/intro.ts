@@ -2,7 +2,7 @@ export const INTRO_KEY = 'venus-intro-v1';
 
 /** Runs in <head> before first paint: the first Home visit of a session gets the intro (html[data-intro]).
  *  It also clears the overlay after 8s, so a page whose JS never loads isn't left covered. */
-export const INTRO_SCRIPT = `try{var p=location.pathname.replace(/\\/$/,'');if((p===''||p==='/en')&&!sessionStorage.getItem('${INTRO_KEY}')){sessionStorage.setItem('${INTRO_KEY}','1');document.documentElement.setAttribute('data-intro','');setTimeout(function(){document.documentElement.removeAttribute('data-intro')},8000)}}catch(e){}`;
+export const INTRO_SCRIPT = `try{var p=location.pathname.replace(/\\/$/,'');if((p===''||p==='/ar')&&!sessionStorage.getItem('${INTRO_KEY}')){sessionStorage.setItem('${INTRO_KEY}','1');document.documentElement.setAttribute('data-intro','');setTimeout(function(){document.documentElement.removeAttribute('data-intro')},8000)}}catch(e){}`;
 
 /** The oven intro's stage and loaf mark, from the design handoff (venus-intro.js). Static markup. */
 export const INTRO_MARK =

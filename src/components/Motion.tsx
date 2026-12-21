@@ -43,8 +43,8 @@ export function navigate(router: { push: (href: string) => void }, href: string)
 }
 
 function split(url: URL) {
-  const en = /^\/en(\/|$)/.test(url.pathname);
-  return { locale: en ? 'en' : 'ar', path: (en ? url.pathname.slice(3) : url.pathname) || '/' } as const;
+  const ar = /^\/ar(\/|$)/.test(url.pathname);
+  return { locale: ar ? 'ar' : 'en', path: (ar ? url.pathname.slice(3) : url.pathname) || '/' } as const;
 }
 
 function destName(names: DoorNames, url: URL): Pair {

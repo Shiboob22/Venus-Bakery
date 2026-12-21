@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { Link, getPathname } from '@/i18n/navigation';
 import { useRouter } from 'next/navigation';
 import { navigate } from './Motion';
 import type { Locale } from '@/i18n/routing';
@@ -99,7 +99,7 @@ export function BagDrawer() {
               <div className={styles.foot}>
                 <FulfilToggle />
                 <Totals bag={bag} />
-                <button type="button" className={`btn btn-primary ${styles.full}`} onClick={() => { close(); navigate(router, locale === 'ar' ? '/checkout' : '/en/checkout'); }}>{t('checkout')}</button>
+                <button type="button" className={`btn btn-primary ${styles.full}`} onClick={() => { close(); navigate(router, getPathname({ href: '/checkout', locale })); }}>{t('checkout')}</button>
               </div>
             </>
           )}

@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { navigate } from '@/components/Motion';
-import { Link } from '@/i18n/navigation';
+import { Link, getPathname } from '@/i18n/navigation';
 import { useRouter } from 'next/navigation';
 import { priceOf, slots, zones } from '@/data/catalog';
 import { site } from '@/data/site';
@@ -71,7 +71,7 @@ function CheckoutForm() {
     }
     setPlaced(true);
     place({ id: String(Date.now()), at: new Date().toISOString(), bag, fulfil, area: delivery ? f.area : '', day, eidDate, slot, sub: subtotal(bag, priceOf) });
-    navigate(router, locale === 'ar' ? '/order' : '/en/order');
+    navigate(router, getPathname({ href: '/order', locale }));
   };
 
   const field = (k: 'name' | 'phone' | 'street' | 'flat', label: string, extra: React.InputHTMLAttributes<HTMLInputElement>) => (
