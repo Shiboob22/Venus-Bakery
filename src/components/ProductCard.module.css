@@ -1,0 +1,32 @@
+.card { background: var(--sand); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.photo { position: relative; aspect-ratio: 1 / 1; background: var(--flour); }
+.names { display: flex; flex-direction: column; gap: 1px; }
+.name { margin: 0; font-size: var(--fs-card); font-weight: 600; line-height: 1.4; }
+.name a { color: var(--ink); text-decoration: none; }
+.name a:hover { color: var(--ink); text-decoration: underline; }
+.alt { font-size: var(--fs-meta); color: var(--cocoa); line-height: 1.4; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.unit { display: flex; align-items: center; gap: 10px; font-size: var(--fs-meta); color: var(--cocoa); }
+.price { font-size: var(--fs-price); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bundle { background: var(--sand); display: flex; flex-direction: column; }
+.gift { background: var(--bloom); }
+.bundlePhoto { position: relative; aspect-ratio: 4 / 3; background: var(--flour); margin: 16px 16px 0; }
+.bundleBody { padding: 16px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
+.bundleFoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.menuCard { display: flex; flex-direction: column; gap: 12px; }
+.menuPhoto { position: relative; aspect-ratio: 1 / 1; background: var(--sand); }
+.tag {
+  position: absolute; bottom: 10px; inset-inline-start: 10px; padding: 4px 10px; border-radius: 999px;
+  background: var(--flour); color: var(--crust); font-size: 12px; font-weight: 600; line-height: 1.4;
+}
+.menuRow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: auto; }
+.fill { position: absolute; inset: 0; }
+.heart {
+  position: absolute; top: 10px; inset-inline-start: 10px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--teal); background: var(--flour); color: var(--crust); display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.heart[aria-pressed='true'] { background: var(--teal); color: var(--flour); }
+.heart[aria-pressed='true'] svg { fill: currentColor; }

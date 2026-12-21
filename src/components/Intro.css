@@ -1,0 +1,80 @@
+/* Venus welcome intro, ported from the design handoff (venus-intro.js): the oven variant only, light theme, no wordmark.
+   Size:     style="--vi-size:220px" (mark width)
+   Note: seeds + the V cut are painted in --bg, so keep the intro on a solid background. */
+.vi{--vi-dir:1;--bg:#F5EEE3;--ink:#6E3A1F;--dough:#E4CFAE;--gold:#C3843F;--vi-size:220px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--vi-size)*.1);background:var(--bg);color:var(--ink)}
+.vi-mark{display:block;width:var(--vi-size);max-width:70vw;height:auto;overflow:visible}
+.vi-glow,.vi-outline,.vi-seed--c{opacity:0}
+.vi-gs{stop-color:var(--gold)}
+.vi-loaf,.vi-rise{transform-box:fill-box;transform-origin:50% 100%}
+.vi-body{fill:var(--ink)}
+.vi-seed{fill:var(--bg);transform-box:fill-box;transform-origin:50% 50%}
+.vi-outline{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round;stroke-dasharray:1 1}
+.vi-cut{fill:var(--bg);transform-box:fill-box;transform-origin:50% 50%}
+.vi-steam path{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1 1}
+
+@keyframes vi-in{from{opacity:0}to{opacity:1}}
+@keyframes vi-out{from{opacity:1}to{opacity:0}}
+@keyframes vi-part{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vi-relax{0%,100%{transform:none}45%{transform:scale(1.025,.985)}}
+@keyframes vi-steam{from{opacity:0;stroke-dashoffset:1;transform:translateY(3px)}25%{opacity:1}to{opacity:1;stroke-dashoffset:0;transform:none}}
+@keyframes vi-glow{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+
+/* oven — door drops open, fresh loaf slides out, cools, parts. Enter from the right (Arabic/RTL): add .vi--from-r */
+@keyframes vi-oven-slide{0%{transform:translateX(calc((var(--vi-face) - 50cqw - 70%)*var(--vi-dir)))}100%{transform:none}}
+@keyframes vi-oven-lean{0%,35%{transform:skewX(calc(7deg*var(--vi-dir)))}58%{transform:skewX(calc(-6deg*var(--vi-dir))) scale(1.03,.96)}78%{transform:skewX(calc(2deg*var(--vi-dir))) scale(.99,1.01)}100%{transform:none}}
+@keyframes vi-oven-body{0%,35%{fill:var(--gold)}100%{fill:var(--ink)}}
+@keyframes vi-oven-glow{0%,45%{opacity:1}100%{opacity:0}}
+@keyframes vi-ov-in{0%,12%{opacity:1;transform:none}76%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-30%)}}
+@keyframes vi-ov-door{0%{transform:none}27%{transform:rotate(96deg)}33%{transform:rotate(86deg)}38%,76%{transform:rotate(90deg)}100%{transform:none}}
+.vi--from-r{--vi-dir:-1}
+.vi-stage{position:relative}
+.vi-ov{display:none}
+.vi--oven{container-type:inline-size;overflow:hidden;--vi-face:clamp(calc(var(--vi-size)*.22),calc(50cqw - var(--vi-size)*.8),calc(var(--vi-size)*.75))}
+.vi--oven .vi-ov{display:block;position:absolute;top:calc(var(--vi-size)*.2);height:calc(var(--vi-size)*.66);width:calc(var(--vi-size)*1.4);right:calc(50% + 50cqw - var(--vi-face));pointer-events:none}
+.vi--oven.vi--from-r .vi-ov{right:auto;left:calc(50% + 50cqw - var(--vi-face));transform:scaleX(-1)}
+.vi--oven .vi-ov--body{z-index:2}
+.vi-ov-in{position:absolute;inset:0;animation:vi-ov-in 2.2s ease-in-out both}
+.vi-ov-block{position:absolute;inset:0;background:var(--ink);border-radius:0 calc(var(--vi-size)*.045) calc(var(--vi-size)*.045) 0}
+.vi-door{position:absolute;left:100%;bottom:calc(var(--vi-size)*.075);height:calc(var(--vi-size)*.45);width:calc(var(--vi-size)*.04);background:var(--ink);border-radius:calc(var(--vi-size)*.01);transform-origin:0 100%;box-shadow:0 0 calc(var(--vi-size)*.05) var(--gold);animation:vi-ov-door 1.65s ease-in-out .15s both}
+.vi-door::after{content:'';position:absolute;left:100%;top:22%;width:calc(var(--vi-size)*.03);height:28%;border:calc(var(--vi-size)*.014) solid var(--ink);border-left:0;border-radius:0 calc(var(--vi-size)*.015) calc(var(--vi-size)*.015) 0}
+.vi--oven .vi-mark{position:relative;z-index:1;transform-origin:50% 100%;animation:vi-oven-slide .9s cubic-bezier(.5,0,.2,1) .5s both}
+.vi--oven .vi-rise{animation:vi-oven-lean 1.25s ease-out .5s both}
+.vi--oven .vi-body{animation:vi-oven-body 1.5s ease-in-out .5s both}
+.vi--oven .vi-glow{animation:vi-oven-glow 1.5s ease-in .5s both}
+.vi--oven .vi-seed--c{animation:vi-out .3s ease 1.8s both}
+.vi--oven .vi-cut{animation:vi-part .55s cubic-bezier(.5,0,.2,1) 1.8s both}
+.vi--oven .vi-loaf{animation:vi-relax .7s ease-in-out 1.75s both}
+.vi--oven .vi-steam path{animation:vi-steam .7s cubic-bezier(.3,.6,.3,1) 2.05s both}
+.vi--oven .vi-steam path:nth-child(2){animation-delay:1.97s}
+.vi--oven .vi-steam path:nth-child(3){animation-delay:2.13s}
+@media (prefers-reduced-motion:reduce){.vi-ov{display:none!important}}
+
+
+@media (prefers-reduced-motion:reduce){.vi *{animation:none!important}.vi .vi-mark{animation:vi-in .6s ease both!important}}
+
+/* The overlay. A head script sets html[data-intro] before first paint on the first Home visit of a session,
+   so the overlay shows from the first frame and the page under it never flashes. */
+.intro{display:none;--is:min(34vw,48vh);--sl:calc(var(--is)*.085);--lh:1.15;--si:max(13px,calc(var(--is)*.036));
+  --shift:calc((var(--is)*.13 + var(--sl)*var(--lh)*var(--n,2) + var(--si)*1.4)/2)}
+:root[lang=ar] .intro{--sl:calc(var(--is)*.13);--lh:1.5;--si:max(13px,calc(var(--is)*.05))}
+@media (max-width:1023px){.intro{--is:min(62vw,40vh)}}
+:root[data-intro]{overflow:hidden}
+:root[data-intro] .intro{display:block;position:fixed;inset:0;z-index:200;background:var(--flour);touch-action:none;overscroll-behavior:contain}
+:root[data-intro] [data-intro-hide]{opacity:0}
+.intro-stage{position:absolute;inset:0;transform:translateY(calc(-1*var(--shift)))}
+.intro-stage>.vi{width:100%;height:100%}
+.intro-text{position:absolute;inset-inline:0;top:calc(50% + var(--is)*.51 - var(--shift));gap:calc(var(--is)*.02);display:flex;flex-direction:column;align-items:center;pointer-events:none;color:var(--crust);text-align:center;white-space:nowrap}
+.intro-slogan{display:block;padding:0 .15em;font-weight:700;font-size:var(--sl)}
+.intro-slogan:lang(ar){font-family:var(--font-ruqaa),serif;line-height:1.5}
+.intro-slogan:lang(en){font-family:var(--font-fraunces),serif;font-variation-settings:'SOFT' 100,'WONK' 0;line-height:1.15}
+.intro-slogan>span{display:block}
+.intro-since{display:block;font-weight:500;line-height:1.4;font-size:var(--si)}
+.intro-since:lang(en){letter-spacing:.16em;text-transform:uppercase}
+.intro-clone{position:absolute;left:0;top:0;opacity:0;transform-origin:0 0;pointer-events:none}
+/* Slogan wipes in along the reading direction, then the since line rises. */
+@keyframes intro-wipe{0%{opacity:0;clip-path:var(--from);transform:translateY(.25em)}35%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes intro-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.intro-slogan{--from:inset(0 100% 0 0);animation:intro-wipe .75s cubic-bezier(.2,.7,.2,1) 2.3s both}
+.intro-slogan:lang(ar){--from:inset(0 0 0 100%)}
+.intro-since{animation:intro-rise .5s ease-out 2.75s both}
+@media (prefers-reduced-motion:reduce){.intro-slogan{animation:vi-in .6s ease 2.3s both}.intro-since{animation:vi-in .6s ease 2.75s both}}

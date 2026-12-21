@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "title": "Venus Bakery & Café · Heliopolis",
+    "description": "Your morning, still Venus. Bread and pastries from Mahkama Square, Heliopolis, since the 1950s."
+  },
+  "announce": "Delivery to [delivery area]. Order by [cut-off] for the morning bake.",
+  "introSlogan": "Your morning, still Venus.",
+  "introSince": "Since the 1950s",
+  "nav": [
+    "Menu",
+    "Ramadan & Eid",
+    "Our story",
+    "Visit us"
+  ],
+  "navAria": "Main",
+  "zone": "Deliver to [delivery area]",
+  "zoneAria": "Choose delivery area",
+  "searchAria": "Search",
+  "accountAria": "Account",
+  "bagAria": "Bag",
+  "bagAriaCount": "Bag, {count} items",
+  "homeAria": "Venus, home",
+  "langSwitch": "عربي",
+  "langAria": "العربية",
+  "proof": "On Mahkama Square, Heliopolis.",
+  "heroBody": "Fino and kaiser rolls come out of the oven every morning.",
+  "orderNow": "Order now",
+  "seeMenu": "See the menu",
+  "heroPhoto": "Morning light on the counter at opening",
+  "add": "Add",
+  "addTo": "Add to bag:",
+  "inc": "Add one:",
+  "dec": "Remove one:",
+  "catTitle": "Shop by category",
+  "kiloKicker": "For the tea table",
+  "kiloTitle": "Biscuits & dry bakes",
+  "kiloSub": "Menin, maamoul, sablé and barazek, in packs of about 250 g.",
+  "bundlesTitle": "Bundles",
+  "bundleName": "[bundle: to confirm]",
+  "bundleContents": "[contents: to confirm]",
+  "valuesKicker": "What we stand for",
+  "values": [
+    [
+      "Every morning",
+      "Fresh bread before the street wakes up. Daily, without exception."
+    ],
+    [
+      "Still here",
+      "On the same square since the 1950s. We earn trust by staying."
+    ],
+    [
+      "Made by hand",
+      "Real bakers, real ovens, recipes kept the old way."
+    ],
+    [
+      "For the neighbourhood",
+      "Fair prices and familiar faces for Heliopolis families."
+    ]
+  ],
+  "storyKicker": "Our story",
+  "storyTitle": "On the same square since the 1950s",
+  "storyBody": "The oven has worked on Mahkama Square since the 1950s. Families buy their morning bread here, and commuters pick something up on the way to work.",
+  "storyCta": "Read our story",
+  "storyPhoto": "Archive photo of the shop on Mahkama Square",
+  "visitKicker": "Visit us",
+  "visitTitle": "Mahkama Square, Heliopolis",
+  "address": "41 El Sheikh Hassan Mansour St, Mahkama Square, Heliopolis, Cairo",
+  "hoursLabel": "Opening hours",
+  "call": "Call [phone]",
+  "maps": "Open in maps",
+  "talabat": "Order on Talabat",
+  "map": "Map of Mahkama Square",
+  "footShop": "Shop",
+  "footShopLinks": [
+    "Menu",
+    "Ramadan & Eid",
+    "Desserts"
+  ],
+  "footVenus": "Venus",
+  "footVenusLinks": [
+    "Our story",
+    "Visit us",
+    "Account"
+  ],
+  "alsoTalabat": "Also on Talabat",
+  "copy": "© Venus Bakery & Café",
+  "crestAria": "Venus, Heliopolis",
+  "tabs": [
+    "Home",
+    "Menu",
+    "Bag",
+    "More"
+  ],
+  "tabsAria": "Navigation",
+  "price": "[EGP __]",
+  "each": "Each",
+  "perBag": "Per bag",
+  "packOf": "Pack of {n}",
+  "approxGrams": "~{g} g",
+  "crumbAria": "Breadcrumb",
+  "crumbHome": "Home",
+  "menuTitle": "Menu",
+  "all": "All of the menu",
+  "railFor": "For you",
+  "menuTabs": [
+    "Menu",
+    "Previous",
+    "Favourites"
+  ],
+  "searchPh": "Search fino, croissant, maamoul",
+  "searchLabel": "Search the menu",
+  "filters": [
+    "Packs ~250 g",
+    "Available now"
+  ],
+  "filtersAria": "Filters",
+  "sortLabel": "Sort",
+  "sortOpts": [
+    "Suggested",
+    "Name"
+  ],
+  "noResults": "Nothing by that name. Try fino or croissant.",
+  "varAria": "Flavour",
+  "fillAria": "Filling",
+  "fillOpts": [
+    "Topped",
+    "Stuffed"
+  ],
+  "flavours": "{n} flavours",
+  "qtyLabel": "Quantity",
+  "addBag": "Add to bag",
+  "added": "Added to your bag.",
+  "viewBag": "View bag",
+  "ingredients": "Ingredients",
+  "allergens": "Allergens",
+  "toConfirm": "[to confirm]",
+  "pairsTitle": "Goes well with",
+  "bagTitle": "Your bag",
+  "close": "Close",
+  "bagEmpty": "Your bag is empty",
+  "bagEmptySub": "Fino comes out of the oven every morning.",
+  "remove": "Remove",
+  "delivery": "Delivery",
+  "pickup": "Pickup",
+  "fulfilAria": "Delivery or pickup",
+  "subtotal": "Subtotal",
+  "deliveryFee": "Delivery",
+  "total": "Total",
+  "checkout": "Checkout",
+  "fee": "[EGP __]",
+  "zoneTitle": "Where should we deliver?",
+  "zoneSub": "Choose your area so we can tell you if we deliver there.",
+  "zonePickup": "Pickup from Mahkama Square",
+  "zoneOther": "My area isn't listed",
+  "zoneDone": "Done",
+  "notCovered": "We don't deliver there yet. Pick up from Mahkama Square.",
+  "pickupInstead": "I'll pick up",
+  "free": "No fee",
+  "deliverTo": "Deliver to",
+  "coTitle": "Checkout",
+  "coGuest": "Checking out as a guest.",
+  "coSignIn": "Have an account? Sign in",
+  "back": "Back to bag",
+  "coDetails": "Your details",
+  "fName": "Name",
+  "fPhone": "Mobile number",
+  "coHow": "Delivery or pickup",
+  "fArea": "Area",
+  "areaPick": "Choose your area",
+  "areaOther": "Another area",
+  "areaOk": "We deliver here. Delivery fee [EGP __].",
+  "fStreet": "Street and building",
+  "fFlat": "Floor and flat",
+  "fLandmark": "Landmark (optional)",
+  "pickupAt": "Collect from the counter",
+  "coWhen": "Date and time",
+  "days": [
+    "Today",
+    "Tomorrow",
+    "Eid pre-order"
+  ],
+  "fEidDate": "Pickup date",
+  "eidCut": "Eid orders close [cut-off date]",
+  "slotsLabel": "Time",
+  "coNotes": "Notes for the baker",
+  "notesPh": "For example: extra crisp fino",
+  "coPay": "Payment",
+  "payNote": "Payment isn't live yet.",
+  "payOpts": [
+    "[payment method 1]",
+    "[payment method 2]"
+  ],
+  "coSummary": "Your order",
+  "placeOrder": "Place order",
+  "cantPlace": "We don't deliver to your area yet. Switch to pickup to continue.",
+  "errName": "Enter your name.",
+  "errPhone": "Enter your mobile number.",
+  "errPhoneFmt": "Use 11 digits starting with 01.",
+  "errArea": "Choose your area.",
+  "errStreet": "Enter your street and building.",
+  "errFlat": "Enter your floor and flat.",
+  "errSummary": "Some details are missing. Check the marked fields.",
+  "cfTitle": "Your order is in",
+  "cfNumber": "Order number",
+  "cfPickup": "Pickup from Mahkama Square",
+  "cfDelivery": "Delivery to",
+  "cfNext": "What happens next",
+  "backHome": "Back to home",
+  "cfSteps": [
+    "We text a confirmation to your number. [confirmation flow: to confirm]",
+    "Your order is baked that morning."
+  ],
+  "cfStepPickup": "Collect it from the counter on Mahkama Square in your window.",
+  "cfStepDelivery": "The driver arrives in the window you chose.",
+  "cfNone": "No order to show yet.",
+  "bundleLine": "[bundle: to confirm]",
+  "giftLine": "[gift box: to confirm]",
+  "eidDate": "[Eid date]",
+  "rKicker": "Seasonal collection",
+  "rTitle": "Ramadan & Eid",
+  "rBody": "Kahk, ghorayeba and petit four by the kilo, and gift boxes. Order ahead and collect on your day.",
+  "rCut": "Eid orders close [cut-off date]",
+  "rCta": "Order for Eid",
+  "rDatesTitle": "Order-ahead dates",
+  "rDates": [
+    [
+      "First pickup day",
+      "[date]"
+    ],
+    [
+      "Last pickup day",
+      "[date]"
+    ],
+    [
+      "Order by",
+      "[cut-off date]"
+    ]
+  ],
+  "rGifts": "Gift boxes",
+  "rCustom": "Ordering for an occasion?",
+  "rCustomCta": "Call us on [phone]",
+  "rPhoto": "Kahk trays for Eid",
+  "giftContents": "[contents: to confirm]",
+  "sTitle": "On the same square since the 1950s",
+  "sIntro": "One oven, on one square, baking every morning. This is its story so far.",
+  "chapters": [
+    [
+      "The square",
+      "Mahkama Square, Heliopolis. The shop has been on this square since the 1950s. [founding-family story: to confirm]"
+    ],
+    [
+      "The oven",
+      "The oven is lit before the street wakes up, and the bread is out before the doors open. [oven history: to confirm]"
+    ],
+    [
+      "The people",
+      "Bakers shaping dough by hand every day, and the neighbours who come in every morning. [bakers and staff: to confirm]"
+    ],
+    [
+      "Today",
+      "Still here, every morning. Families buy their morning bread here, and commuters stop on the way to work."
+    ]
+  ],
+  "milestone": "[milestone: to confirm]",
+  "bakeKicker": "Every morning",
+  "bakeTitle": "How the morning bake works",
+  "bakeNote": "[steps to confirm with the bakers]",
+  "bakeSteps": [
+    "The dough",
+    "The rise",
+    "Shaping",
+    "The oven",
+    "On the shelf"
+  ],
+  "daily": "Every day",
+  "servicesTitle": "How we can help",
+  "services": [
+    "Pickup at the counter",
+    "Delivery to [delivery area]",
+    "Also on Talabat"
+  ],
+  "instagram": "Instagram",
+  "shopfront": "Mahkama Square shopfront",
+  "accTitle": "Your account",
+  "accHello": "Hello [name].",
+  "accNote": "Orders and favourites are saved on this device.",
+  "accTabs": [
+    "Previous orders",
+    "Favourites"
+  ],
+  "reorder": "Reorder",
+  "favAdd": "Add to favourites:",
+  "favRemove": "Remove from favourites:",
+  "favEmpty": "No favourites yet. Tap the heart on anything you like.",
+  "ordersEmpty": "No orders on this device yet.",
+  "moreTitle": "More",
+  "moreAccSub": "Orders and favourites",
+  "moreGroups": [
+    [
+      "Order",
+      [
+        "Ramadan & Eid",
+        "Favourites",
+        "Previous orders"
+      ]
+    ],
+    [
+      "Venus",
+      [
+        "Our story",
+        "Visit us"
+      ]
+    ]
+  ],
+  "moreSettings": "Settings",
+  "moreLang": "Language",
+  "moreArea": "Delivery area"
+}

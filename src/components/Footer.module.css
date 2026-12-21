@@ -1,0 +1,20 @@
+.pattern {
+  height: 56px;
+  background: var(--flour) url(/brand/pattern-on-flour.svg) repeat-x;
+  background-size: 360px 112px;
+}
+.footer {
+  background: var(--crust);
+  color: var(--flour);
+  padding: clamp(48px, calc(32.4px + 4vw), 90px) var(--gutter) 32px;
+}
+.slogan { margin: 0 0 clamp(36px, calc(26px + 2.6vw), 64px); color: var(--flour); text-wrap: balance; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 40px; }
+.contact { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6; }
+.contact a, .contact a:hover { color: var(--flour); text-decoration: underline; text-underline-offset: 4px; }
+.contact a:hover { text-decoration-thickness: 2px; }
+.links { display: flex; flex-direction: column; gap: 4px; }
+.title { font-weight: 600; margin-bottom: 6px; }
+.links a { color: var(--flour); text-decoration: none; min-height: 36px; display: flex; align-items: center; font-size: 15px; }
+.links a:hover { color: var(--flour); text-decoration: underline; }
+.legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--flour); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; }

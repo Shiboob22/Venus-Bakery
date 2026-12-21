@@ -1,0 +1,98 @@
+.header { position: sticky; top: 0; z-index: 20; background: var(--flour); border-bottom: 1px solid var(--sand); }
+.announce { background: var(--sand); color: var(--ink); font-size: 13px; line-height: 1.5; text-align: center; padding: 9px var(--gutter); }
+
+.row {
+  height: 84px;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+.start { display: flex; align-items: center; gap: 32px; }
+.home { display: block; flex: none; }
+.home > span { width: 168px; height: 50px; }
+.nav { position: relative; display: flex; gap: 26px; }
+.nav a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--crust);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 12px 0 10px;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover, .nav .navOn { border-bottom-color: var(--teal); color: var(--crust); }
+/* With motion on, a single ink line slides between links instead of per-link borders. */
+:global(:root[data-motion]) .nav .navOn { border-bottom-color: transparent; }
+.ink { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--teal); opacity: 0; pointer-events: none; }
+/* Scroll progress: filled by the motion layer (bloom → ember → crust). */
+.progress { position: absolute; inset-inline: 0; bottom: -1px; height: 3px; background: var(--bloom); transform: scaleX(0); pointer-events: none; }
+.end { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+
+.iconBtn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--crust);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.iconBtn:hover { color: var(--crust); }
+.lang {
+  height: 44px;
+  min-width: 52px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--crust);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.lang:hover { color: var(--crust); }
+.badge {
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--teal);
+  color: var(--flour);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.zone {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--sand);
+  color: var(--crust);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px/1.2 var(--font-readex), sans-serif;
+  cursor: pointer;
+}
+.zoneLabel { white-space: nowrap; }
+.zoneFull { width: 100%; }
+.zoneFull .zoneLabel { flex: 1; text-align: start; }
+
+.mrow { height: 64px; padding-inline: 20px; display: flex; align-items: center; gap: 8px; }
+.mrow .home > span { width: 128px; height: 38px; }
+.mrow .lang { min-width: 48px; padding: 0 8px; }
+.spacer { flex: 1; }
+.mzone { padding: 12px 20px 0; }

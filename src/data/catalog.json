@@ -1,0 +1,1185 @@
+{
+  "_note": "From the design prototype (VenusPrototype.dc.html). [Bracketed] values are placeholders the Venus team still needs to confirm.",
+  "categories": [
+    {
+      "id": "breads",
+      "ar": "العيش",
+      "en": "Breads"
+    },
+    {
+      "id": "pizzas",
+      "ar": "البيتزا والفطائر",
+      "en": "Pizzas & Pies"
+    },
+    {
+      "id": "bakery",
+      "ar": "المخبوزات",
+      "en": "Bakery"
+    },
+    {
+      "id": "dry",
+      "ar": "المخبوزات الجافة",
+      "en": "Dry Bakes"
+    },
+    {
+      "id": "desserts",
+      "ar": "الحلويات",
+      "en": "Desserts"
+    },
+    {
+      "id": "biscuits",
+      "ar": "البسكوتات",
+      "en": "Biscuits"
+    },
+    {
+      "id": "wholewheat",
+      "ar": "منتجات الحبة الكاملة",
+      "en": "Whole Wheat Collection"
+    },
+    {
+      "id": "ramadan",
+      "ar": "رمضان والعيد",
+      "en": "Ramadan & Eid",
+      "bloom": true
+    }
+  ],
+  "products": [
+    {
+      "id": "fino",
+      "cat": "breads",
+      "ar": "فينو",
+      "en": "Fino",
+      "u": "each",
+      "price": 17.5,
+      "pack": 5,
+      "oven": true,
+      "de": "Soft, freshly baked fino bread with a light texture. Pack of 5 pieces.",
+      "da": "عيش فينو طري مخبوز بقوام خفيف. العبوة تحتوي على 5 قطع."
+    },
+    {
+      "id": "sesame-fino",
+      "cat": "breads",
+      "ar": "فينو سمسم",
+      "en": "Sesame Fino",
+      "u": "each",
+      "price": 22.5,
+      "pack": 5,
+      "de": "Soft fino bread topped with sesame seeds. Pack of 5 pieces.",
+      "da": "عيش فينو طري مغطى بحبوب السمسم. العبوة تحتوي على 5 قطع."
+    },
+    {
+      "id": "kaiser-roll",
+      "cat": "breads",
+      "ar": "كيزر",
+      "en": "Kaiser Roll",
+      "u": "each",
+      "price": 16,
+      "pack": 4,
+      "oven": true,
+      "de": "Classic round bread rolls with a soft interior and a lightly crisp crust. Pack of 4 pieces.",
+      "da": "عيش كيزر دائري بقوام طري من الداخل وقشرة خارجية خفيفة ومقرمشة. العبوة تحتوي على 4 قطع."
+    },
+    {
+      "id": "sourdough",
+      "cat": "breads",
+      "ar": "ساوردو",
+      "en": "Sourdough",
+      "u": "each",
+      "price": 150,
+      "de": "Naturally fermented sourdough with a distinctive tangy flavor and chewy texture.",
+      "da": "ساوردو مخمر طبيعيًا بنكهة مميزة تميل للحموضة وقوام متماسك."
+    },
+    {
+      "id": "brown-sourdough",
+      "cat": "breads",
+      "ar": "ساوردو بني",
+      "en": "Brown Sourdough",
+      "u": "each",
+      "price": 150,
+      "de": "Naturally fermented brown sourdough with a distinctive tangy flavor and chewy texture.",
+      "da": "ساوردو بني مخمر طبيعيًا بنكهة مميزة تميل للحموضة وقوام متماسك."
+    },
+    {
+      "id": "half-baguette",
+      "cat": "breads",
+      "ar": "نصف باجيت",
+      "en": "Half Baguette",
+      "u": "each",
+      "price": 27,
+      "de": "Classic French baguette with a crisp crust and soft interior, in a half-size portion.",
+      "da": "خبز باجيت فرنسي بقشرة مقرمشة وقوام داخلي طري، بحجم نصف باجيت."
+    },
+    {
+      "id": "ciabatta",
+      "cat": "breads",
+      "ar": "شباتا",
+      "en": "Ciabatta",
+      "u": "each",
+      "price": 30,
+      "de": "Traditional Italian bread with a rustic crust and a soft, airy interior.",
+      "da": "خبز إيطالي تقليدي بقشرة مميزة وقوام داخلي طري وخفيف."
+    },
+    {
+      "id": "mini-focaccia",
+      "cat": "breads",
+      "ar": "ميني فوكاتشيا",
+      "en": "Mini Focaccia",
+      "u": "each",
+      "price": 60,
+      "pack": 3,
+      "de": "Italian flatbread made with olive oil and herbs. Pack contains 3 pieces.",
+      "da": "خبز فوكاتشيا إيطالي بحجم صغير، محضر بزيت الزيتون والأعشاب. العبوة تحتوي على 3 قطع."
+    },
+    {
+      "id": "austrian-stangerl",
+      "cat": "breads",
+      "ar": "شتانجل نمساوي",
+      "en": "Austrian Stangerl",
+      "u": "each",
+      "price": 15,
+      "de": "Traditional Austrian rolled bread topped with whole caraway seeds and salt.",
+      "da": "مخبوز نمساوي تقليدي ملفوف ومغطى بحبوب الكمون والملح."
+    },
+    {
+      "id": "mini-vegetable-pizza",
+      "cat": "pizzas",
+      "ar": "ميني بيتزا خضار",
+      "en": "Mini Vegetable Pizza",
+      "u": "each",
+      "price": 65,
+      "g": 250,
+      "de": "Mini pizza topped with vegetables and cheese, weighing approximately 250g including packaging.",
+      "da": "ميني بيتزا مغطاة بالخضار والجبنة، بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "mini-hot-dog-pizza",
+      "cat": "pizzas",
+      "ar": "ميني بيتزا هوت دوج",
+      "en": "Mini Hot Dog Pizza",
+      "u": "each",
+      "price": 90,
+      "g": 250,
+      "de": "Mini pizza topped with hot dog and cheese, weighing approximately 250g including packaging.",
+      "da": "ميني بيتزا مغطاة بالهوت دوج والجبنة، بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "vegetable-pizza",
+      "cat": "pizzas",
+      "ar": "بيتزا خضار",
+      "en": "Vegetable Pizza",
+      "u": "each",
+      "price": 40,
+      "de": "Round pizza topped with vegetables and cheese.",
+      "da": "بيتزا دائرية مغطاة بالخضار والجبنة."
+    },
+    {
+      "id": "feteer-meshaltet",
+      "cat": "pizzas",
+      "ar": "فطير مشلتت",
+      "en": "Feteer Meshaltet",
+      "u": "each",
+      "price": 35,
+      "de": "A small-sized traditional Egyptian flaky pastry, known for its rich, buttery layers.",
+      "da": "فطير مشلتت مصري تقليدي بحجم صغير، يتميز بطبقاته الهشة والغنية."
+    },
+    {
+      "id": "boghasha",
+      "cat": "pizzas",
+      "ar": "بغاشة",
+      "en": "Boghasha",
+      "u": "each",
+      "price": 40,
+      "de": "Traditional Egyptian baked pastry topped with powdered sugar.",
+      "da": "فطيرة بغاشة مصرية تقليدية مخبوزة ومغطاة بالسكر البودرة."
+    },
+    {
+      "id": "white-cheese-borek",
+      "cat": "bakery",
+      "ar": "بوريك جبنة بيضاء",
+      "en": "White Cheese Borek",
+      "u": "each",
+      "price": 65,
+      "g": 250,
+      "de": "A soft, savory pastry filled with white cheese and topped with black seeds. Approx. 250g including packaging.",
+      "da": "بوريك مالح بعجينة طرية، محشو بالجبنة البيضاء ومغطى بحبة البركة. الوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "white-cheese-pate",
+      "cat": "bakery",
+      "ar": "باتيه جبنة بيضاء",
+      "en": "White Cheese Pate",
+      "u": "each",
+      "price": 40,
+      "de": "A golden, flaky pastry filled with creamy white cheese.",
+      "da": "باتيه ذهبي بطبقات هشة وحشوة من الجبنة البيضاء."
+    },
+    {
+      "id": "plain-croissant",
+      "cat": "bakery",
+      "ar": "كرواسون سادة",
+      "en": "Plain Croissant",
+      "u": "each",
+      "price": 40,
+      "oven": true,
+      "de": "A classic croissant with delicate, buttery layers, a golden crisp exterior and a soft, tender center.",
+      "da": "كرواسون كلاسيكي بطبقات رقيقة وهشة، بلون ذهبي وقوام مقرمش من الخارج وطري من الداخل."
+    },
+    {
+      "id": "white-cheese-and-za-atar-croissant",
+      "cat": "bakery",
+      "ar": "كرواسون جبنة بيضاء وزعتر",
+      "en": "White Cheese & Za'atar Croissant",
+      "u": "each",
+      "price": 50,
+      "de": "Golden, flaky croissant layers filled with white cheese and Za'atar.",
+      "da": "كرواسون بطبقات ذهبية وهشة، محشو بالجبنة البيضاء والزعتر."
+    },
+    {
+      "id": "white-cheese-and-olive-croissant",
+      "cat": "bakery",
+      "ar": "كرواسون جبنة بيضاء وزيتون",
+      "en": "White Cheese & Olive Croissant",
+      "u": "each",
+      "price": 50,
+      "de": "Flaky, golden croissant filled with white cheese and olives for a savory combination in every bite.",
+      "da": "كرواسون ذهبي بطبقات هشة، محشو بالجبنة البيضاء والزيتون في مزيج من النكهات المالحة."
+    },
+    {
+      "id": "kiri-cheese-and-basturma-croissant",
+      "cat": "bakery",
+      "ar": "كرواسون جبنة كيري وبسطرمة",
+      "en": "Kiri Cheese & Basturma Croissant",
+      "u": "each",
+      "price": 70,
+      "de": "Flaky croissant filled with creamy Kiri cheese and flavorful basturma.",
+      "da": "كرواسون بطبقات هشة، محشو بجبنة كيري الكريمية والبسطرمة الغنية بالنكهة."
+    },
+    {
+      "id": "nutella-croissant",
+      "cat": "bakery",
+      "ar": "كرواسون نوتيلا",
+      "en": "Nutella Croissant",
+      "u": "each",
+      "price": 55,
+      "de": "Golden, flaky croissant with a rich Nutella filling.",
+      "da": "كرواسون ذهبي بطبقات هشة وحشوة غنية بالنوتيلا."
+    },
+    {
+      "id": "mini-basturma-croissants",
+      "cat": "bakery",
+      "ar": "ميني كرواسون بسطرمة",
+      "en": "Mini Basturma Croissants",
+      "u": "each",
+      "price": 160,
+      "g": 250,
+      "de": "Bite-sized croissants filled with basturma. Approx. 250g including packaging.",
+      "da": "كرواسون ميني محشو بالبسطرمة. الوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "plain-oras-qeshta",
+      "cat": "bakery",
+      "ar": "قرص قشطة سادة",
+      "en": "Plain Oras Qeshta",
+      "u": "each",
+      "price": 100,
+      "g": 250,
+      "oven": true,
+      "de": "A traditional Egyptian soft plain pastry. Approx. 250g including packaging.",
+      "da": "قرص مصرية طرية سادة. الوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "ajwa-oras-qeshta",
+      "cat": "bakery",
+      "ar": "قرص قشطة عجوة",
+      "en": "Ajwa Oras Qeshta",
+      "u": "each",
+      "price": 100,
+      "g": 250,
+      "de": "A traditional Egyptian soft pastry filled with ajwa. Approx. 250g including packaging.",
+      "da": "قرص مصرية طرية محشوة بالعجوة. الوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "shakalama",
+      "cat": "bakery",
+      "ar": "شكلاما",
+      "en": "Shakalama",
+      "u": "each",
+      "price": 100,
+      "g": 250,
+      "de": "A coconut-based sweet treat topped with a cherry. Approx. 250g including packaging",
+      "da": "شكلاما بجوز الهند ومزينة بحبة كريز. الوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "tersa",
+      "cat": "bakery",
+      "ar": "ترسا",
+      "en": "Tersa",
+      "u": "each",
+      "price": 25,
+      "de": "A traditional baked pastry filled with date paste.",
+      "da": "مخبوز تقليدي محشو بالعجوة."
+    },
+    {
+      "id": "nawaem",
+      "cat": "bakery",
+      "ar": "نواعم",
+      "en": "Nawaem",
+      "u": "each",
+      "price": 25,
+      "de": "Soft, round baked pastries filled with sugar.",
+      "da": "مخبوزات نواعم طرية ودائرية، محشوة بالسكر."
+    },
+    {
+      "id": "chocolate-pain-suisse",
+      "cat": "bakery",
+      "ar": "بان سويس بالشوكولاتة",
+      "en": "Chocolate Pain Suisse",
+      "u": "each",
+      "price": 100,
+      "de": "A soft, layered pastry filled with pastry cream and chocolate chips and finished with a glaze.",
+      "da": "مخبوز بطبقات طرية، محشو بكريمة الباستري وبحيبات الشوكولاتة ومغطى بالجليز."
+    },
+    {
+      "id": "fresh-fruit-danish",
+      "cat": "bakery",
+      "ar": "دانش فواكه طازجة",
+      "en": "Fresh Fruit Danish",
+      "u": "each",
+      "price": 100,
+      "de": "Flaky Danish pastry filled with pastry cream and topped with fresh fruit.",
+      "da": "دنش بطبقات هشة، محشو بكريمة الباستري ومزين بالفواكه الطازجة."
+    },
+    {
+      "id": "mango-danish",
+      "cat": "bakery",
+      "ar": "دانش مانجو",
+      "en": "Mango Danish",
+      "u": "each",
+      "price": 90,
+      "de": "Flaky Danish pastry filled with pastry cream and topped with mango pieces.",
+      "da": "دنش بطبقات هشة، محشو بكريمة الباستري ومغطى بقطع المانجو."
+    },
+    {
+      "id": "creme-brulee-danish",
+      "cat": "bakery",
+      "ar": "دانش كريم بروليه",
+      "en": "Crème Brûlée Danish",
+      "u": "each",
+      "price": 100,
+      "de": "Flaky Danish pastry filled with pastry cream and topped with crème brûlée.",
+      "da": "دنش بطبقات هشة، محشو بكريمة الباستري ومزين بالكريم بروليه."
+    },
+    {
+      "id": "dulce-de-leche-danish",
+      "cat": "bakery",
+      "ar": "دانش دولسي دي ليتشي",
+      "en": "Dulce de Leche Danish",
+      "u": "each",
+      "price": 110,
+      "de": "Flaky Danish pastry filled with pastry cream and topped with dulce de leche.",
+      "da": "دنش بطبقات هشة، محشو بكريمة الباستري ومزين بالدولسي دي ليتشي."
+    },
+    {
+      "id": "nutella-danish-puff",
+      "cat": "bakery",
+      "ar": "دانش بف نوتيلا",
+      "en": "Nutella Danish Puff",
+      "u": "each",
+      "price": 90,
+      "de": "Flaky puff pastry filled with Nutella, finished with a glaze and topped with grated hazelnuts.",
+      "da": "دنش بف بطبقات مورقة وهشة، محشو بالنوتيلا ومغطى بالجليز ومزين بالبندق المبشور."
+    },
+    {
+      "id": "pistachio-danish-puff",
+      "cat": "bakery",
+      "ar": "دانش بف فستق",
+      "en": "Pistachio Danish Puff",
+      "u": "each",
+      "price": 90,
+      "de": "Flaky puff pastry filled with pistachio cream, finished with a glaze and topped with crushed pistachios.",
+      "da": "دنش بف بطبقات مورقة وهشة، محشو بكريمة الفستق ومغطى بالجليز ومزين بالفستق المجروش."
+    },
+    {
+      "id": "rusks-plain",
+      "cat": "dry",
+      "ar": "بقسماط – سادة",
+      "en": "Rusks – Plain",
+      "u": "each",
+      "price": 55,
+      "g": 250,
+      "oven": true,
+      "de": "Classic crunch baked rusk with a crisp texture. weighing approximately 250g including packaging.",
+      "da": "بقسماط سادة مخبوز بقوام جاف ومقرمش. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "rusks-sesame",
+      "cat": "dry",
+      "ar": "بقسماط – سمسم",
+      "en": "Rusks – Sesame",
+      "u": "each",
+      "price": 55,
+      "g": 250,
+      "de": "Crunchy baked rusk topped with sesame seeds. weighing approximately 250g including packaging.",
+      "da": "بقسماط مخبوز ومغطى بحبوب السمسم. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "rusks-cinnamon",
+      "cat": "dry",
+      "ar": "بقسماط – قرفة",
+      "en": "Rusks – Cinnamon",
+      "u": "each",
+      "price": 55,
+      "g": 250,
+      "de": "Crunchy baked rusk with a warm cinnamon flavor. weighing approximately 250g including packaging.",
+      "da": "بقسماط مقرمش بنكهة القرفة. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "samasem",
+      "cat": "dry",
+      "ar": "سماسم",
+      "en": "Samasem",
+      "u": "each",
+      "price": 55,
+      "g": 250,
+      "de": "Light and crispy rusk topped with sesame and black seeds. weighing approximately 250g including packaging.",
+      "da": "بقسماط هش ومقرمش مغطى بالسمسم وحبة البركة. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "baton-sale",
+      "cat": "dry",
+      "ar": "باتون ساليه",
+      "en": "Baton Salé",
+      "u": "each",
+      "price": 80,
+      "g": 250,
+      "de": "Crisp, savory French-style pastry sticks. weighing approximately 250g including packaging.",
+      "da": "أصابع باتون ساليه مالحة ومقرمشة. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "faysh-plain",
+      "cat": "dry",
+      "ar": "فايش – سادة",
+      "en": "Faysh – Plain",
+      "u": "each",
+      "price": 55,
+      "g": 250,
+      "de": "Traditional Egyptian baked bread with a dry, crunchy texture. weighing approximately 250g including packaging.",
+      "da": "فايش مصري تقليدي مخبوز بقوام جاف ومقرمش. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "faysh-turmeric",
+      "cat": "dry",
+      "ar": "فايش – كركم",
+      "en": "Faysh – Turmeric",
+      "u": "each",
+      "price": 55,
+      "g": 250,
+      "de": "Traditional Egyptian baked bread flavored with turmeric. weighing approximately 250g including packaging.",
+      "da": "فايش مصري تقليدي مخبوز بنكهة الكركم. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "shami-ka-ak-plain",
+      "cat": "dry",
+      "ar": "كحك شامي – سادة",
+      "en": "Shami Ka'ak – Plain",
+      "u": "each",
+      "price": 60,
+      "g": 250,
+      "de": "Traditional Levantine plain bread, crunchy and lightly sweet. weighing approximately 250g including packaging.",
+      "da": "كعك سادة تقليدي من بلاد الشام، مقرمش ومحلى قليلاً. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "shami-ka-ak-sesame",
+      "cat": "dry",
+      "ar": "كحك شامي – سمسم",
+      "en": "Shami Ka'ak – Sesame",
+      "u": "each",
+      "price": 60,
+      "g": 250,
+      "de": "Traditional Levantine bread, crunchy, lightly sweet and topped with sesame seeds. weighing approximately 250g including packaging.",
+      "da": "كعك تقليدي من بلاد الشام، مقرمش، محلى قليلاً ومغطى بالسمسم. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "shami-ka-ak-black-seeds",
+      "cat": "dry",
+      "ar": "كحك شامي – حبة البركة",
+      "en": "Shami Ka'ak – Black seeds",
+      "u": "each",
+      "price": 60,
+      "g": 250,
+      "de": "Traditional Levantine bread, crunchy, lightly sweet and topped with black seeds. weighing approximately 250g including packaging.",
+      "da": "كعك تقليدي من بلاد الشام، مقرمش، محلى قليلاً ومغطى بحبة البركة. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "whole-grain-barley-crackers",
+      "cat": "dry",
+      "ar": "كراكرز شعير حبوب كاملة",
+      "en": "Whole Grain Barley Crackers",
+      "u": "each",
+      "price": 110,
+      "g": 250,
+      "de": "Crunchy whole grain barley crackers topped with seeds. weighing approximately 250g including packaging.",
+      "da": "كراكرز مقرمش من شعير الحبوب الكاملة، ومغطى بالبذور. بوزن حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "donuts-nutella",
+      "cat": "desserts",
+      "ar": "دونتس – نوتيلا",
+      "en": "Donuts – Nutella",
+      "u": "each",
+      "price": 50,
+      "de": "Donut topped with Nutella.",
+      "da": "دونتس مغطى بالنوتيلا."
+    },
+    {
+      "id": "donuts-lotus",
+      "cat": "desserts",
+      "ar": "دونتس – لوتس",
+      "en": "Donuts – Lotus",
+      "u": "each",
+      "price": 50,
+      "de": "Donut topped with Lotus spread.",
+      "da": "دونتس مغطى بكريمة اللوتس."
+    },
+    {
+      "id": "donuts-caramel",
+      "cat": "desserts",
+      "ar": "دونتس – كراميل",
+      "en": "Donuts – Caramel",
+      "u": "each",
+      "price": 50,
+      "de": "Donut topped with caramel.",
+      "da": "دونتس مغطى بالكراميل."
+    },
+    {
+      "id": "donuts-white-chocolate",
+      "cat": "desserts",
+      "ar": "دونتس – شوكولاتة بيضاء",
+      "en": "Donuts – White Chocolate",
+      "u": "each",
+      "price": 50,
+      "de": "Donut topped with white chocolate.",
+      "da": "دونتس مغطى بالشوكولاتة البيضاء."
+    },
+    {
+      "id": "stuffed-donuts-nutella",
+      "cat": "desserts",
+      "ar": "دونتس محشية – نوتيلا",
+      "en": "Stuffed Donuts – Nutella",
+      "u": "each",
+      "price": 60,
+      "de": "Donut filled with Nutella and topped with Nutella.",
+      "da": "دونتس محشية بالنوتيلا ومغطاة بالنوتيلا."
+    },
+    {
+      "id": "stuffed-donuts-lotus",
+      "cat": "desserts",
+      "ar": "دونتس محشية – لوتس",
+      "en": "Stuffed Donuts – Lotus",
+      "u": "each",
+      "price": 60,
+      "de": "Donut filled with Lotus spread and topped with Lotus spread.",
+      "da": "دونتس محشية بكريمة اللوتس ومغطاة بكريمة اللوتس."
+    },
+    {
+      "id": "stuffed-donuts-caramel",
+      "cat": "desserts",
+      "ar": "دونتس محشية – كراميل",
+      "en": "Stuffed Donuts – Caramel",
+      "u": "each",
+      "price": 60,
+      "de": "Donut filled with pastry cream and topped with caramel.",
+      "da": "دونتس محشية بكريم باستري ومغطاة بالكراميل."
+    },
+    {
+      "id": "stuffed-donuts-white-chocolate",
+      "cat": "desserts",
+      "ar": "دونتس محشية – شوكولاتة بيضاء",
+      "en": "Stuffed Donuts – White Chocolate",
+      "u": "each",
+      "price": 60,
+      "de": "Donut filled with pastry cream and topped with white chocolate.",
+      "da": "دونتس محشية بكريم باستري ومغطاة بالشوكولاتة البيضاء."
+    },
+    {
+      "id": "stuffed-donuts-classic",
+      "cat": "desserts",
+      "ar": "دونتس محشية – كلاسيك",
+      "en": "Stuffed Donuts – Classic",
+      "u": "each",
+      "price": 60,
+      "de": "Classic donut filled with pastry cream and dusted with powdered sugar.",
+      "da": "دونتس كلاسيك محشية بكريم باستري ومرشوشة بالسكر البودرة."
+    },
+    {
+      "id": "eclairs-belgian-chocolate",
+      "cat": "desserts",
+      "ar": "إكلير – شوكولاتة بلجيكية",
+      "en": "Éclairs – Belgian Chocolate",
+      "u": "each",
+      "price": 80,
+      "de": "Éclair filled with pastry cream and topped with Belgian chocolate.",
+      "da": "إكلير محشي بكريم باستري ومغطى بالشوكولاتة البلجيكية."
+    },
+    {
+      "id": "eclairs-dulce-de-leche",
+      "cat": "desserts",
+      "ar": "إكلير – دولسي دي ليتشي",
+      "en": "Éclairs – Dulce de Leche",
+      "u": "each",
+      "price": 60,
+      "de": "Éclair filled with pastry cream and topped with dulce de leche.",
+      "da": "إكلير محشي بكريم باستري ومغطى بالدولسي دي ليتشي."
+    },
+    {
+      "id": "mille-feuille-classic",
+      "cat": "desserts",
+      "ar": "ميل فاي – كلاسيك",
+      "en": "Mille-Feuille – Classic",
+      "u": "each",
+      "price": 60,
+      "de": "Mille-feuille filled with pastry cream and dusted with powdered sugar.",
+      "da": "ميل فاي محشي بكريم باستري ومرشوش بالسكر البودرة."
+    },
+    {
+      "id": "mille-feuille-jam",
+      "cat": "desserts",
+      "ar": "ميل فاي – مربى",
+      "en": "Mille-Feuille – Jam",
+      "u": "each",
+      "price": 60,
+      "de": "Mille-feuille filled with pastry cream and topped with jam.",
+      "da": "ميل فاي محشي بكريم باستري ومغطى بالمربى."
+    },
+    {
+      "id": "mille-feuille-dulce-de-leche",
+      "cat": "desserts",
+      "ar": "ميل فاي – دولسي دي ليتشي",
+      "en": "Mille-Feuille – Dulce de Leche",
+      "u": "each",
+      "price": 60,
+      "de": "Mille-feuille filled with pastry cream and topped with dulce de leche sauce.",
+      "da": "ميل فاي محشي بكريم باستري ومغطى بصوص الدولسي دي ليتشي."
+    },
+    {
+      "id": "mille-feuille-cup",
+      "cat": "desserts",
+      "ar": "ميل فاي كوب",
+      "en": "Mille-Feuille Cup",
+      "u": "each",
+      "price": 55,
+      "de": "Layers of crispy puff pastry layered with vanilla cream, served in a cup.",
+      "da": "طبقات من عجينة الميل فاي المقرمشة، تتخللها كريمة الفانيليا، وتُقدم في كوب."
+    },
+    {
+      "id": "vanilla-english-cake",
+      "cat": "desserts",
+      "ar": "إنجلش كيك – فانيليا",
+      "en": "English Cake – Vanilla",
+      "u": "each",
+      "price": 80,
+      "de": "Classic English cake with vanilla flavor.",
+      "da": "إنجلش كيك كلاسيك بنكهة الفانيليا."
+    },
+    {
+      "id": "chocolate-english-cake",
+      "cat": "desserts",
+      "ar": "إنجلش كيك – شوكولاتة",
+      "en": "English Cake – Chocolate",
+      "u": "each",
+      "price": 80,
+      "de": "Classic English cake with chocolate flavor.",
+      "da": "إنجلش كيك كلاسيك بنكهة الشوكولاتة."
+    },
+    {
+      "id": "orange-english-cake",
+      "cat": "desserts",
+      "ar": "إنجلش كيك – برتقال",
+      "en": "English Cake – Orange",
+      "u": "each",
+      "price": 100,
+      "de": "Classic English cake with orange flavor.",
+      "da": "إنجلش كيك كلاسيك بنكهة البرتقال."
+    },
+    {
+      "id": "marble-cake",
+      "cat": "desserts",
+      "ar": "ماربل كيك",
+      "en": "Marble Cake",
+      "u": "each",
+      "price": 80,
+      "de": "Cake combining vanilla and chocolate flavors in a marbled pattern.",
+      "da": "كيك يجمع بين نكهتي الفانيليا والشوكولاتة بتداخل مميز."
+    },
+    {
+      "id": "raisin-and-walnut-cake",
+      "cat": "desserts",
+      "ar": "كيك زبيب وعين جمل",
+      "en": "Raisin & Walnut Cake",
+      "u": "each",
+      "price": 160,
+      "de": "Vanilla cake with raisins and walnuts.",
+      "da": "كيك فانيليا بالزبيب وعين الجمل."
+    },
+    {
+      "id": "muffins-vanilla",
+      "cat": "desserts",
+      "ar": "مافن – فانيليا",
+      "en": "Muffins – Vanilla",
+      "u": "each",
+      "price": 35,
+      "de": "Vanilla muffin with chocolate chips.",
+      "da": "مافن بنكهة الفانيليا وقطع الشوكولاتة."
+    },
+    {
+      "id": "muffins-chocolate",
+      "cat": "desserts",
+      "ar": "مافن – شوكولاتة",
+      "en": "Muffins – Chocolate",
+      "u": "each",
+      "price": 38,
+      "de": "Chocolate muffin with chocolate chips.",
+      "da": "مافن بنكهة الشوكولاتة وقطع الشوكولاتة."
+    },
+    {
+      "id": "brownies-plain",
+      "cat": "desserts",
+      "ar": "براونيز – سادة",
+      "en": "Brownies – Plain",
+      "u": "each",
+      "price": 45,
+      "de": "Classic chocolate brownie.",
+      "da": "براونيز كلاسيك بالشوكولاتة."
+    },
+    {
+      "id": "brownies-espresso",
+      "cat": "desserts",
+      "ar": "براونيز – إسبريسو",
+      "en": "Brownies – Espresso",
+      "u": "each",
+      "price": 60,
+      "de": "Chocolate brownie with espresso.",
+      "da": "براونيز بالشوكولاتة ونكهة الإسبريسو."
+    },
+    {
+      "id": "brownies-salted-caramel",
+      "cat": "desserts",
+      "ar": "براونيز – كراميل مملح",
+      "en": "Brownies – Salted Caramel",
+      "u": "each",
+      "price": 60,
+      "de": "Chocolate brownie with salted caramel.",
+      "da": "براونيز بالشوكولاتة والكراميل المملح."
+    },
+    {
+      "id": "molten-cake",
+      "cat": "desserts",
+      "ar": "مولتن كيك",
+      "en": "Molten Cake",
+      "u": "each",
+      "price": 85,
+      "de": "Rich chocolate cake with a warm, molten chocolate center.",
+      "da": "كيك شوكولاتة غني بقلب من الشوكولاتة السائلة الدافئة."
+    },
+    {
+      "id": "apple-pie",
+      "cat": "desserts",
+      "ar": "أبل باي",
+      "en": "Apple Pie",
+      "u": "each",
+      "price": 60,
+      "de": "Classic apple pie made with a buttery pastry crust and a sweet cinnamon-spiced apple filling.",
+      "da": "فطيرة تفاح تقليدية بعجينة غنية بالزبدة وحشوة التفاح الحلوة بنكهة القرفة."
+    },
+    {
+      "id": "om-ali",
+      "cat": "desserts",
+      "ar": "أم علي",
+      "en": "Om Ali",
+      "u": "each",
+      "price": 75,
+      "de": "Traditional Egyptian dessert made with layers of baked pastry, milk, cream and nuts, baked until golden.",
+      "da": "حلوى مصرية تقليدية من طبقات العجين المخبوز مع اللبن والقشطة والمكسرات، وتُخبز حتى يصبح سطحها ذهبيًا."
+    },
+    {
+      "id": "nashader-biscuits",
+      "cat": "biscuits",
+      "ar": "بسكوت نشادر",
+      "en": "Nashader Biscuits",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Traditional Egyptian biscuits with a light, crisp texture. Approx. 250g including packaging.",
+      "da": "بسكوت نشادر تقليدي بقوام خفيف ومقرمش. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "chocolate-biscuits",
+      "cat": "biscuits",
+      "ar": "بسكوت شوكولاتة",
+      "en": "Chocolate Biscuits",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Crisp biscuits with chocolate flavor. Approx. 250g including packaging.",
+      "da": "بسكوت مقرمش بنكهة الشوكولاتة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "orange-biscuits",
+      "cat": "biscuits",
+      "ar": "بسكوت برتقال",
+      "en": "Orange Biscuits",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Crisp biscuits with orange flavor. Approx. 250g including packaging.",
+      "da": "بسكوت مقرمش بنكهة البرتقال. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "jam-biscuits-vanilla",
+      "cat": "biscuits",
+      "ar": "بسكوت مربى – فانيليا",
+      "en": "Jam Biscuits – Vanilla",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Vanilla biscuits filled with jam. Approx. 250g including packaging.",
+      "da": "بسكوت فانيليا محشي بالمربى. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "jam-biscuits-chocolate",
+      "cat": "biscuits",
+      "ar": "بسكوت مربى – شوكولاتة",
+      "en": "Jam Biscuits – Chocolate",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Chocolate biscuits filled with jam. Approx. 250g including packaging.",
+      "da": "بسكوت شوكولاتة محشي بالمربى. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "sable-vanilla",
+      "cat": "biscuits",
+      "ar": "سابليه – فانيليا",
+      "en": "Sablé – Vanilla",
+      "u": "each",
+      "price": 120,
+      "g": 250,
+      "de": "Vanilla sablé biscuits filled with jam. Approx. 250g including packaging",
+      "da": "بسكوت سابليه بالفانيليا محشي بالمربى. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "sable-chocolate",
+      "cat": "biscuits",
+      "ar": "سابليه – شوكولاتة",
+      "en": "Sablé – Chocolate",
+      "u": "each",
+      "price": 120,
+      "g": 250,
+      "de": "Chocolate sablé biscuits filled with chocolate. Approx. 250g including packaging.",
+      "da": "بسكوت سابليه بالشوكولاتة محشي بالشوكولاتة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "cookies-vanilla",
+      "cat": "biscuits",
+      "ar": "كوكيز – فانيليا",
+      "en": "Cookies – Vanilla",
+      "u": "each",
+      "price": 110,
+      "g": 250,
+      "de": "Vanilla cookies topped with chocolate chips. Approx. 250g including packaging.",
+      "da": "كوكيز بالفانيليا وعليها قطع شوكولاتة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "cookies-chocolate",
+      "cat": "biscuits",
+      "ar": "كوكيز – شوكولاتة",
+      "en": "Cookies – Chocolate",
+      "u": "each",
+      "price": 110,
+      "g": 250,
+      "de": "Chocolate cookies topped with chocolate chips. Approx. 250g including packaging.",
+      "da": "كوكيز بالشوكولاتة وعليها قطع شوكولاتة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "menin-plain",
+      "cat": "biscuits",
+      "ar": "منين – سادة",
+      "en": "Menin – Plain",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Traditional Egyptian plain menin biscuits. Approx. 250g including packaging.",
+      "da": "منين مصري تقليدي سادة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "menin-ajwa",
+      "cat": "biscuits",
+      "ar": "منين – عجوة",
+      "en": "Menin – Ajwa",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Traditional Egyptian menin filled with date paste. Approx. 250g including packaging.",
+      "da": "منين مصري تقليدي محشي بالعجوة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "menin-malban",
+      "cat": "biscuits",
+      "ar": "منين – ملبن",
+      "en": "Menin – Malban",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Traditional Egyptian menin filled with Turkish delight. Approx. 250g including packaging.",
+      "da": "منين مصري تقليدي محشي بالملبن. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "menin-fennel-and-anise",
+      "cat": "biscuits",
+      "ar": "منين – شمر وينسون",
+      "en": "Menin – Fennel & Anise",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Traditional Egyptian menin flavored with fennel and anise. Approx. 250g including packaging.",
+      "da": "منين مصري تقليدي بنكهة الشمر والينسون. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "maamoul",
+      "cat": "biscuits",
+      "ar": "معمول",
+      "en": "Maamoul",
+      "u": "each",
+      "price": 110,
+      "g": 250,
+      "de": "Traditional maamoul filled with date paste. Approx. 250g including packaging.",
+      "da": "معمول تقليدي محشي بالعجوة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "mini-cardamom-maamoul",
+      "cat": "biscuits",
+      "ar": "ميني معمول هيل",
+      "en": "Mini Cardamom Maamoul",
+      "u": "each",
+      "price": 160,
+      "g": 250,
+      "de": "Mini maamoul filled with date paste, flavored with cardamom. Approx. 250g including packaging.",
+      "da": "ميني معمول محشي بالعجوة، بنكهة الهيل. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "bubbles",
+      "cat": "biscuits",
+      "ar": "بابلز",
+      "en": "Bubbles",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Round biscuits with a sesame coating and date paste filling. Approx. 250g including packaging.",
+      "da": "بسكوت دائري مغطى بالسمسم ومحشي بالعجوة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "barazek",
+      "cat": "biscuits",
+      "ar": "برازق",
+      "en": "Barazek",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Traditional crunchy biscuits topped with sesame seeds. Approx. 250g including packaging.",
+      "da": "برازق تقليدية مقرمشة ومغطاة بالسمسم. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "cinnamon-biscuits",
+      "cat": "biscuits",
+      "ar": "بسكوت قرفة",
+      "en": "Cinnamon Biscuits",
+      "u": "each",
+      "price": 85,
+      "g": 250,
+      "de": "Biscuits flavored with cinnamon. Approx. 250g including packaging.",
+      "da": "بسكوت بنكهة القرفة. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "espresso-biscuits",
+      "cat": "biscuits",
+      "ar": "بسكوت إسبريسو",
+      "en": "Espresso Biscuits",
+      "u": "each",
+      "price": 120,
+      "g": 250,
+      "de": "Biscuits with espresso flavor. Approx. 250g including packaging.",
+      "da": "بسكوت بنكهة الإسبريسو. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "anise-biscuits",
+      "cat": "biscuits",
+      "ar": "بسكوت يانسون",
+      "en": "Anise Biscuits",
+      "u": "each",
+      "price": 120,
+      "g": 250,
+      "de": "Biscuits flavored with anise. Approx. 250g including packaging.",
+      "da": "بسكوت بنكهة اليانسون. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "american-cookie",
+      "cat": "biscuits",
+      "ar": "كوكيز أمريكي",
+      "en": "American Cookie",
+      "u": "each",
+      "price": 45,
+      "de": "American-style chocolate chip cookie, sold individually.",
+      "da": "كوكيز أمريكي بقطع الشوكولاتة، يُباع بالقطعة."
+    },
+    {
+      "id": "whole-wheat-fino",
+      "cat": "wholewheat",
+      "ar": "فينو حبة كاملة",
+      "en": "Whole Wheat Fino",
+      "u": "each",
+      "price": 55,
+      "pack": 5,
+      "de": "Soft fino rolls made with whole wheat flour. Pack contains 5 pieces.",
+      "da": "فينو طري مصنوع من دقيق القمح الكامل. العبوة تحتوي على 5 قطع."
+    },
+    {
+      "id": "whole-wheat-kaiser-rolls",
+      "cat": "wholewheat",
+      "ar": "كايزر حبة كاملة",
+      "en": "Whole Wheat Kaiser Rolls",
+      "u": "each",
+      "price": 55,
+      "pack": 5,
+      "de": "Soft round kaiser rolls made with Whole wheat flour. Pack contains 5 pieces.",
+      "da": "عيش كايزر دائري وطري مصنوع من دقيق القمح الكامل. العبوة تحتوي على 5 قطع."
+    },
+    {
+      "id": "whole-wheat-loaf",
+      "cat": "wholewheat",
+      "ar": "رغيف حبة كاملة",
+      "en": "Whole Wheat Loaf",
+      "u": "each",
+      "price": 55,
+      "pack": 5,
+      "de": "Soft round bread rolls made with whole wheat flour. Pack contains 5 pieces.",
+      "da": "عيش مدور طري مصنوع من دقيق القمح الكامل. العبوة تحتوي على 5 قطع."
+    },
+    {
+      "id": "whole-wheat-toast",
+      "cat": "wholewheat",
+      "ar": "توست حبة كاملة",
+      "en": "Whole Wheat Toast",
+      "u": "each",
+      "price": 100,
+      "de": "Sliced toast bread made with whole wheat flour.",
+      "da": "توست شرائح مصنوع من دقيق القمح الكامل."
+    },
+    {
+      "id": "whole-wheat-croissant",
+      "cat": "wholewheat",
+      "ar": "كرواسون حبة كاملة",
+      "en": "Whole Wheat Croissant",
+      "u": "each",
+      "price": 40,
+      "de": "Flaky, buttery croissant made with whole wheat flour, featuring delicate layers and a crust.",
+      "da": "كرواسون مصنوع من دقيق القمح الكامل، بطبقات رقيقة وهشة وقوام مورّق وقشرة."
+    },
+    {
+      "id": "whole-wheat-sesame-rusk",
+      "cat": "wholewheat",
+      "ar": "بقسماط سمسم حبة كاملة",
+      "en": "Whole Wheat Sesame Rusk",
+      "u": "each",
+      "price": 100,
+      "g": 250,
+      "de": "Crunchy whole wheat rusks topped with sesame seeds. Approx. 250g including packaging.",
+      "da": "بقسماط مقرمش مصنوع من دقيق القمح الكامل ومغطى بالسمسم. حوالي 250 جرام شامل الباكينج"
+    },
+    {
+      "id": "whole-wheat-baton-sale",
+      "cat": "wholewheat",
+      "ar": "باتون ساليه حبة كاملة",
+      "en": "Whole Wheat Baton Salé",
+      "u": "each",
+      "price": 120,
+      "g": 250,
+      "de": "Savory Baton Salé made with whole wheat flour. Approx. 250g including packaging.",
+      "da": "باتون ساليه مصنوع من دقيق القمح الكامل. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "whole-wheat-faysh",
+      "cat": "wholewheat",
+      "ar": "فايش حبة كاملة",
+      "en": "Whole Wheat Faysh",
+      "u": "each",
+      "price": 100,
+      "g": 250,
+      "de": "Traditional Egyptian baked bread made with whole wheat flour, with a dry, crunchy texture. Approx. 250g including packaging.",
+      "da": "فايش مصري تقليدي مصنوع من دقيق القمح الكامل، بقوام جاف ومقرمش. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "whole-wheat-nashader-biscuits",
+      "cat": "wholewheat",
+      "ar": "بسكوت نشادر حبة كاملة",
+      "en": "Whole Wheat Nashader Biscuits",
+      "u": "each",
+      "price": 150,
+      "g": 250,
+      "de": "Crisp Nashader biscuits made with whole wheat flour. Approx. 250g including packaging.",
+      "da": "بسكوت نشادر مقرمش مصنوع من دقيق القمح الكامل. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "whole-wheat-plain-menin",
+      "cat": "wholewheat",
+      "ar": "منين سادة حبة كاملة",
+      "en": "Whole Wheat Plain Menin",
+      "u": "each",
+      "price": 150,
+      "g": 250,
+      "de": "Traditional Egyptian menin made with whole wheat flour. Approx. 250g including packaging.",
+      "da": "منين سادة مصري تقليدي مصنوع من دقيق القمح الكامل. حوالي 250 جرام شامل الباكينج."
+    },
+    {
+      "id": "whole-wheat-ajwa-menin",
+      "cat": "wholewheat",
+      "ar": "منين عجوة حبة كاملة",
+      "en": "Whole Wheat Ajwa Menin",
+      "u": "each",
+      "price": 130,
+      "g": 250,
+      "de": "Traditional Egyptian menin made with whole wheat flour and filled with date paste. Approx. 250g including packaging.",
+      "da": "منين مصري تقليدي مصنوع من دقيق القمح الكامل ومحشي بالعجوة. حوالي 250 جرام شامل الباكينج."
+    }
+  ],
+  "featureIds": [
+    "maamoul",
+    "sable-vanilla",
+    "menin-ajwa",
+    "nashader-biscuits",
+    "barazek",
+    "american-cookie"
+  ],
+  "bundles": [
+    "b1",
+    "b2",
+    "b3"
+  ],
+  "gifts": [
+    "g1",
+    "g2",
+    "g3"
+  ],
+  "zones": {
+    "a": "[delivery area 1]",
+    "b": "[delivery area 2]",
+    "c": "[delivery area 3]"
+  },
+  "slots": [
+    "[7:00–8:00]",
+    "[8:00–9:00]",
+    "[9:00–10:00]",
+    "[10:00–11:00]",
+    "[11:00–12:00]",
+    "[12:00–1:00]"
+  ]
+}
