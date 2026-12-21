@@ -1,6 +1,6 @@
 # Venus Bakery & Café
 
-Website and online ordering for Venus Bakery & Café, Mahkama Square, Heliopolis. Arabic (RTL) at `/`, English at `/en`.
+Website and online ordering for Venus Bakery & Café, Mahkama Square, Heliopolis. English at `/`, Arabic (RTL) at `/ar`.
 
 Built with Next.js (App Router), TypeScript, next-intl and CSS Modules, from the Claude Design handoff (`VenusPrototype.dc.html` is the visual source of truth).
 

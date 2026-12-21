@@ -43,8 +43,8 @@ export function navigate(router: { push: (href: string) => void }, href: string)
 }
 
 function split(url: URL) {
-  const en = /^\/en(\/|$)/.test(url.pathname);
-  return { locale: en ? 'en' : 'ar', path: (en ? url.pathname.slice(3) : url.pathname) || '/' } as const;
+  const ar = /^\/ar(\/|$)/.test(url.pathname);
+  return { locale: ar ? 'ar' : 'en', path: (ar ? url.pathname.slice(3) : url.pathname) || '/' } as const;
 }
 
 function destName(names: DoorNames, url: URL): Pair {
@@ -317,7 +317,8 @@ export function Motion({ names }: { names: DoorNames }) {
       el._kA = el.animate([{ scale: full ? '1 1' : SQ }, ...(full ? [{ scale: SQ, offset: 0.2 }] : []), { scale: '0.95 1.07', offset: full ? 0.45 : 0.3 }, { scale: '1.03 0.97', offset: full ? 0.7 : 0.6 }, { scale: '1 1' }], { duration: full ? 700 : 560, easing: 'ease-out' });
     };
     const onDown = (e: PointerEvent) => {
-      lastTap = e.target as Element;
+      // A tap in a dialog (the zone picker) keeps the button that opened it as the fly-to-bag start.
+      if (!(e.target as Element).closest?.('dialog')) lastTap = e.target as Element;
       const k = (e.target as Element).closest?.<HTMLElement>('[data-knead]');
       if (k && e.button === 0) knead(k, 'down');
     };
@@ -342,8 +343,18 @@ export function Motion({ names }: { names: DoorNames }) {
       go(url);
     };
 
+    let queued: URL | null = null;
     const go = (url: URL) => {
-      if (doorsBusy) return;
+      if (doorsBusy) {
+        // Run the last link pressed meanwhile once the doors have fully opened.
+        if (!queued) whenDoorsOpen(() => setTimeout(() => {
+          const u = queued!, here = split(new URL(location.href)), to = split(u);
+          queued = null;
+          if (here.path !== to.path || here.locale !== to.locale) go(u);
+        }, OPEN + 40));
+        queued = url;
+        return;
+      }
       doorsBusy = true;
       const to = split(url);
       const n = destName(names, url);

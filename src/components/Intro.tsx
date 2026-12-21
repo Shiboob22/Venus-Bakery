@@ -47,6 +47,8 @@ export function Intro() {
     const A = (el: Element, kf: Keyframe[], o: KeyframeAnimationOptions) => anims.push(el.animate(kf, { fill: 'forwards', ...o }));
     const hidden = () => [...document.querySelectorAll<HTMLElement>('[data-intro-hide]')];
     const end = () => {
+      removeEventListener('pointerdown', skip, true);
+      removeEventListener('keydown', skip, true);
       hidden().forEach((el) => (el.style.opacity = ''));
       html.removeAttribute('data-intro');
       setDone(true);

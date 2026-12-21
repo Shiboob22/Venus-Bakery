@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { slots, zones } from '@/data/catalog';
 import { money } from '@/lib/format';
+import { orderNo } from '@/lib/order';
 import { useBag } from '@/components/BagProvider';
 import { Icon } from '@/components/Icon';
 import { useLine } from '@/components/Line';
@@ -69,7 +70,7 @@ export function OrderView({ logo }: { logo: React.ReactNode }) {
             <span className={styles.addr}>{t('address')}</span>
             <span aria-hidden className={styles.dash} />
             <dl className={styles.dl}>
-              <div><dt>{t('cfNumber')}</dt><dd><bdi dir="ltr">{'\u2068[order no.]\u2069'}</bdi></dd></div>
+              <div><dt>{t('cfNumber')}</dt><dd><bdi dir="ltr">{o.no ? orderNo(o.no) : '\u2068[order no.]\u2069'}</bdi></dd></div>
               <div><dt>{where}</dt><dd><bdi>{when}</bdi></dd></div>
             </dl>
             <span aria-hidden className={styles.dash} />

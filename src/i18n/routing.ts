@@ -1,9 +1,9 @@
 import { defineRouting } from 'next-intl/routing';
 
-// Arabic is the default and lives at `/`; English at `/en`.
+// English is the default and lives at `/`; Arabic at `/ar`.
 export const routing = defineRouting({
   locales: ['ar', 'en'],
-  defaultLocale: 'ar',
+  defaultLocale: 'en',
   localePrefix: 'as-needed',
   localeDetection: false,
 });

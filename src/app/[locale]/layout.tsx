@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     title: t('title'),
     description: t('description'),
     icons: { icon: '/brand/venus-mark-crust.svg' },
-    alternates: { languages: { ar: '/', en: '/en' } },
+    alternates: { languages: { en: '/', ar: '/ar' } },
   };
 }
 

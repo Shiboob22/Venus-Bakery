@@ -90,7 +90,7 @@ export function MenuCard({ product }: { product: Product }) {
     <article className={styles.menuCard}>
       <div className={styles.menuPhoto}>
         <div className={`zoom ${styles.fill}`}><Photo label={name} sizes="(max-width: 1023px) 50vw, 280px" /></div>
-        <button type="button" className={styles.heart} aria-pressed={fav} aria-label={`${t(fav ? 'favRemove' : 'favAdd')} ${name}`} onClick={() => toggleFav(p.id)}>
+        <button type="button" className={styles.heart} aria-pressed={fav} aria-label={`${t('fav')} ${name}`} onClick={() => toggleFav(p.id)}>
           <Icon name="heart" size={20} />
         </button>
         {family ? <span className={styles.tag}>{t('flavours', { n: flavours(family).length })}</span> : null}

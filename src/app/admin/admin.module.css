@@ -1,0 +1,28 @@
+.page { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; }
+.page a { color: #1F5E5B; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.head h1 { margin: 0; font-size: 28px; }
+.count { font-size: 16px; font-weight: 500; color: #8A6A52; margin-inline-start: 8px; }
+.login { max-width: 320px; margin: 15vh auto 0; display: flex; flex-direction: column; gap: 10px; }
+.login input { min-height: 48px; padding: 0 12px; font: inherit; font-size: 16px; border: 1px solid #8A6A52; border-radius: 4px; }
+.err { margin: 0; color: #A63A1C; }
+.login button, .actions button, .quiet { min-height: 44px; padding: 0 16px; font: inherit; border-radius: 4px; cursor: pointer; }
+.login button { background: #A63A1C; color: #fff; border: 0; font-weight: 600; }
+.quiet { background: none; border: 1px solid #8A6A52; color: inherit; }
+.list { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.card { background: #fff; border-radius: 8px; padding: 16px 20px; border-inline-start: 6px solid #D9C8B4; }
+.card[data-status='new'] { border-color: #A63A1C; }
+.card[data-status='preparing'], .card[data-status='out'] { border-color: #1F5E5B; }
+.card[data-status='delivered'], .card[data-status='cancelled'] { opacity: .65; }
+.card p { margin: 8px 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.no { font-size: 22px; }
+.badge { padding: 2px 10px; border-radius: 99px; background: #F5EEE3; font-size: 14px; font-weight: 600; }
+.card[data-status='new'] .badge { background: #A63A1C; color: #fff; }
+.muted { color: #8A6A52; font-size: 14px; }
+.who { overflow-wrap: anywhere; }
+.items { margin: 8px 0; padding-inline-start: 20px; }
+.notes { background: #F5EEE3; padding: 8px 12px; border-radius: 4px; white-space: pre-wrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.actions button { background: #fff; border: 1px solid #8A6A52; color: inherit; }
+.actions button[aria-pressed='true'] { background: #1F5E5B; border-color: #1F5E5B; color: #fff; font-weight: 600; }
