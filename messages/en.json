@@ -289,8 +289,7 @@
     "Favourites"
   ],
   "reorder": "Reorder",
-  "favAdd": "Add to favourites:",
-  "favRemove": "Remove from favourites:",
+  "fav": "Favourite:",
   "favEmpty": "No favourites yet. Tap the heart on anything you like.",
   "ordersEmpty": "No orders on this device yet.",
   "moreTitle": "More",

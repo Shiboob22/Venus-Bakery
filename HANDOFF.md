@@ -102,18 +102,6 @@ Run `typecheck` after `build`: the build generates the route types (`PageProps<'
 - **The prototype's "Placeholders" screen:** not built. Use `content/placeholders.json` instead.
 - **Intro:** the 700 ms loading screen and the header wordmark slide are skipped. The header logo fades in instead.
 
-## Known minor issues
-
-These were found in review and are not fixed. None blocks a demo.
-
-- The Intro's tap and key listeners stay attached after the intro ends.
-- A link pressed while the page doors are closed is dropped.
-- The favourite heart changes its label as well as `aria-pressed`.
-- On the first Add, the fly-to-bag starts from the zone dialog's button.
-- Adding from the product page through the zone picker doesn't show the "Added" status.
-- Focus is lost when a stepper goes from 1 to 0.
-- The Account tabs have no arrow-key handling.
-
 ## Suggested next steps
 
 1. Get the owner's decisions on payment, the order backend and confirmation, then build the real order flow in place of `place()` in `BagProvider` and the submit in `CheckoutView`.

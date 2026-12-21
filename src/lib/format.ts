@@ -27,3 +27,10 @@ export function searchKey(s: string): string {
 export function needleAngle(kg: number): string {
   return `${(-150 + (Math.min(5, Math.max(0, kg)) / 5) * 300).toFixed(1)}deg`;
 }
+
+/** Tab index after a key press in a tablist (arrows wrap and follow reading direction; Home/End jump), or null. */
+export function tabAfterKey(key: string, i: number, n: number, rtl: boolean): number | null {
+  const step = key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0;
+  if (step) return (i + (rtl ? -step : step) + n) % n;
+  return key === 'Home' ? 0 : key === 'End' ? n - 1 : null;
+}

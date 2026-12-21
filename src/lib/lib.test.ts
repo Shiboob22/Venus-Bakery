@@ -1,7 +1,7 @@
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isolate, money, needleAngle, searchKey } from './format.ts';
+import { isolate, money, needleAngle, searchKey, tabAfterKey } from './format.ts';
 import { buildFamilies, stackFamilies, pickVariant, flavours } from './variants.ts';
 import catalog from '../data/catalog.json' with { type: 'json' };
 
@@ -80,4 +80,15 @@ test('searchKey folds Arabic spelling variants', () => {
   assert.ok(searchKey('إكلير – شوكولاتة').includes(searchKey('اكلير شوكولاته').split(' ')[0]));
   assert.equal(searchKey('أم علي'), searchKey('ام علي'));
   assert.equal(searchKey('Éclair'), 'éclair');
+});
+
+test('tabAfterKey wraps arrows, flips them in RTL and handles Home/End', () => {
+  assert.equal(tabAfterKey('ArrowRight', 0, 2, false), 1);
+  assert.equal(tabAfterKey('ArrowRight', 1, 2, false), 0);
+  assert.equal(tabAfterKey('ArrowLeft', 0, 2, false), 1);
+  assert.equal(tabAfterKey('ArrowLeft', 0, 3, true), 1);
+  assert.equal(tabAfterKey('ArrowRight', 0, 3, true), 2);
+  assert.equal(tabAfterKey('Home', 2, 3, false), 0);
+  assert.equal(tabAfterKey('End', 0, 3, true), 2);
+  assert.equal(tabAfterKey('Enter', 0, 3, false), null);
 });

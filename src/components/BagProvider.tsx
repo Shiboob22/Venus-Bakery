@@ -14,7 +14,7 @@ export type Order = {
 type BagApi = {
   bag: Bag; count: number; qty: (key: string) => number;
   /** Adds to the bag. The first add with no zone chosen opens the zone picker instead and returns false. */
-  add: (key: string, delta: number) => boolean;
+  add: (key: string, delta: number, onAdded?: () => void) => boolean;
   open: boolean; setOpen: (open: boolean) => void;
   zone: Zone | null; zoneOpen: boolean; openZone: () => void; closeZone: () => void; confirmZone: (z: Zone) => void;
   fulfil: Fulfil; setFulfil: (f: Fulfil) => void;
@@ -47,7 +47,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [zone, setZone] = useState<Zone | null>(null);
   const [zoneOpen, setZoneOpen] = useState(false);
-  const [pending, setPending] = useState<{ key: string; n: number } | null>(null);
+  const [pending, setPending] = useState<{ key: string; n: number; onAdded?: () => void } | null>(null);
   const [fulfil, setFulfil] = useState<Fulfil>('delivery');
   const [orders, setOrders] = useState<Order[]>([]);
   const [ready, setReady] = useState(false);
@@ -76,13 +76,14 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     if (delta > 0) window.dispatchEvent(new Event('venus:add'));
   }, []);
 
-  const add = useCallback((key: string, delta: number) => {
+  const add = useCallback((key: string, delta: number, onAdded?: () => void) => {
     if (delta > 0 && !zone) {
-      setPending({ key, n: delta });
+      setPending({ key, n: delta, onAdded });
       setZoneOpen(true);
       return false;
     }
     change(key, delta);
+    onAdded?.();
     return true;
   }, [zone, change]);
 
@@ -91,7 +92,7 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     save(ZONE_KEY, z);
     setFulfil(z === 'pickup' ? 'pickup' : 'delivery');
     setZoneOpen(false);
-    if (pending) change(pending.key, pending.n);
+    if (pending) { change(pending.key, pending.n); pending.onAdded?.(); }
     setPending(null);
   }, [pending, change]);
 

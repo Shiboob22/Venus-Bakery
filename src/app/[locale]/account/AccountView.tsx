@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { familyOf, products } from '@/data/catalog';
-import { money } from '@/lib/format';
+import { money, tabAfterKey } from '@/lib/format';
 import { stackFamilies } from '@/lib/variants';
 import { useBag } from '@/components/BagProvider';
 import { useLine } from '@/components/Line';
@@ -40,9 +40,15 @@ export function AccountView() {
       <h1 className="display h1">{t('accTitle')}</h1>
       <p className={styles.hello}>{t('accHello')}</p>
       <p className={styles.note}>{t('accNote')}</p>
-      <div role="tablist" className={styles.tabs}>
+      <div role="tablist" className={styles.tabs} onKeyDown={(e) => {
+        const n = tabAfterKey(e.key, tab, tabs.length, locale === 'ar');
+        if (n === null) return;
+        e.preventDefault();
+        setTab(n);
+        document.getElementById(`acc-tab-${n}`)?.focus();
+      }}>
         {tabs.map((label, i) => (
-          <button key={label} type="button" role="tab" id={`acc-tab-${i}`} aria-selected={tab === i} aria-controls="acc-panel" onClick={() => setTab(i)}>{label}</button>
+          <button key={label} type="button" role="tab" id={`acc-tab-${i}`} aria-selected={tab === i} aria-controls="acc-panel" tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)}>{label}</button>
         ))}
       </div>
       <div role="tabpanel" id="acc-panel" aria-labelledby={`acc-tab-${tab}`}>
