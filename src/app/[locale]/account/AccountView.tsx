@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { familyOf, products } from '@/data/catalog';
 import { money, tabAfterKey } from '@/lib/format';
+import { orderNo } from '@/lib/order';
 import { stackFamilies } from '@/lib/variants';
 import { useBag } from '@/components/BagProvider';
 import { useLine } from '@/components/Line';
@@ -58,7 +59,7 @@ export function AccountView() {
               {orders.map((o) => (
                 <article key={o.id} className={styles.order}>
                   <div className={styles.orderHead}>
-                    <span>{t('cfNumber')} <bdi dir="ltr">{'\u2068[order no.]\u2069'}</bdi></span>
+                    <span>{t('cfNumber')} <bdi dir="ltr">{o.no ? orderNo(o.no) : '\u2068[order no.]\u2069'}</bdi></span>
                     <span className={styles.muted}>{new Date(o.at).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                   </div>
                   <p>{Object.entries(o.bag).map(([k, n]) => `${line(k, n).name} × ${n}`).join(sep)}</p>

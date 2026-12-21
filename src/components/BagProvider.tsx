@@ -8,7 +8,8 @@ export type Bag = Record<string, number>;
 /** A delivery zone key from catalog.zones, or pickup. */
 export type Zone = string;
 export type Order = {
-  id: string; at: string; bag: Bag; fulfil: Fulfil; area: string; day: number; eidDate: string; slot: number; sub: number;
+  /** no: the order number from the server (orders saved before the backend have none). */
+  id: string; no?: number; at: string; bag: Bag; fulfil: Fulfil; area: string; day: number; eidDate: string; slot: number; sub: number;
 };
 
 type BagApi = {

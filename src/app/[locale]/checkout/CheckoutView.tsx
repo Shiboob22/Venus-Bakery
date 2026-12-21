@@ -5,9 +5,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import { navigate } from '@/components/Motion';
 import { Link, getPathname } from '@/i18n/navigation';
 import { useRouter } from 'next/navigation';
-import { priceOf, slots, zones } from '@/data/catalog';
+import { slots, zones } from '@/data/catalog';
 import { site } from '@/data/site';
-import { checkoutErrors, subtotal, type Form } from '@/lib/order';
+import { checkoutErrors, type Form } from '@/lib/order';
 import { useBag } from '@/components/BagProvider';
 import { FulfilToggle, Totals } from '@/components/BagDrawer';
 import { Icon } from '@/components/Icon';
@@ -20,7 +20,7 @@ export function CheckoutView() {
   return ready ? <CheckoutForm /> : <div className={styles.emptyPage} />;
 }
 
-/** shortcut: the order is only saved in this browser; wire a real order API before launch. */
+/** Posts the order to /api/orders; the browser keeps a copy for the confirmation and Account pages. */
 function CheckoutForm() {
   const t = useTranslations();
   const locale = useLocale();
@@ -30,14 +30,15 @@ function CheckoutForm() {
   const formRef = useRef<HTMLFormElement>(null);
 
   const [f, setF] = useState<Form & { landmark: string; notes: string }>({
-    name: '', phone: '', area: zone && zones[zone] ? zone : '', street: '', flat: '', landmark: '', notes: '',
+    name: '', phone: '', email: '', area: zone && zones[zone] ? zone : '', street: '', flat: '', landmark: '', notes: '',
   });
   const [day, setDay] = useState(0);
   const [eidDate, setEidDate] = useState('');
   const [slot, setSlot] = useState(0);
-  const [pay, setPay] = useState(0);
   const [tried, setTried] = useState(false);
   const [placed, setPlaced] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const keys = Object.keys(bag);
   if (!keys.length && !placed) {
@@ -61,20 +62,35 @@ function CheckoutForm() {
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
   const err = (k: keyof Form) => (tried && errs[k] ? t(errs[k]!) : '');
 
-  const submit = (e: React.FormEvent | React.MouseEvent) => {
+  const submit = async (e: React.FormEvent | React.MouseEvent) => {
     e.preventDefault();
+    if (sending) return;
     if (invalid) {
       setTried(true);
       // Focus the first invalid field once the error state has rendered.
       requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
       return;
     }
-    setPlaced(true);
-    place({ id: String(Date.now()), at: new Date().toISOString(), bag, fulfil, area: delivery ? f.area : '', day, eidDate, slot, sub: subtotal(bag, priceOf) });
-    navigate(router, getPathname({ href: '/order', locale }));
+    setSending(true);
+    setFailed(false);
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...f, fulfil, day, eidDate, slot, bag, locale }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const { no, sub } = await res.json() as { no: number; sub: number };
+      setPlaced(true);
+      place({ id: String(no), no, at: new Date().toISOString(), bag, fulfil, area: delivery ? f.area : '', day, eidDate, slot, sub });
+      navigate(router, getPathname({ href: '/order', locale }));
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
-  const field = (k: 'name' | 'phone' | 'street' | 'flat', label: string, extra: React.InputHTMLAttributes<HTMLInputElement>) => (
+  const field = (k: 'name' | 'phone' | 'email' | 'street' | 'flat', label: string, extra: React.InputHTMLAttributes<HTMLInputElement>) => (
     <div className={styles.field}>
       <label htmlFor={`co-${k}`}>{label}</label>
       <input id={`co-${k}`} required aria-invalid={err(k) ? true : undefined} aria-describedby={err(k) ? `co-${k}-err` : undefined}
@@ -102,6 +118,7 @@ function CheckoutForm() {
               {field('name', t('fName'), { type: 'text', autoComplete: 'name' })}
               {field('phone', t('fPhone'), { type: 'tel', dir: 'ltr', autoComplete: 'tel', inputMode: 'tel', placeholder: '01x xxxx xxxx' })}
             </div>
+            {field('email', t('fEmail'), { type: 'email', dir: 'ltr', autoComplete: 'email', inputMode: 'email', placeholder: 'name@example.com' })}
           </section>
 
           <section aria-labelledby="co-2" className={styles.section}>
@@ -174,14 +191,7 @@ function CheckoutForm() {
 
           <section aria-labelledby="co-5" className={styles.section}>
             <h2 id="co-5" className={styles.h2}>{step(5, doneAll)}<span>{t('coPay')}</span></h2>
-            <div role="radiogroup" aria-labelledby="co-5" className={styles.pays}>
-              {(t.raw('payOpts') as string[]).map((label, i) => (
-                <button key={label} type="button" role="radio" aria-checked={pay === i} onClick={() => setPay(i)}>
-                  <span aria-hidden className={styles.radio} /><span>{label}</span>
-                </button>
-              ))}
-            </div>
-            <span className={styles.hint}>{t('payNote')}</span>
+            <p className={styles.cash}><Icon name="check" size={18} /><span>{t('payCash')}</span></p>
           </section>
           {/* Enter in a field submits; the visible button lives in the summary. */}
           <button type="submit" hidden />
@@ -197,7 +207,8 @@ function CheckoutForm() {
           {tried && invalid ? (
             <div role="alert" className={styles.sumErr}><Icon name="alert" size={18} /><span>{Object.keys(errs).length ? t('errSummary') : t('cantPlace')}</span></div>
           ) : null}
-          <button type="button" className={`btn btn-primary ${styles.place}`} onClick={submit}>{t('placeOrder')}</button>
+          {failed ? <div role="alert" className={styles.sumErr}><Icon name="alert" size={18} /><span>{t('errSend')}</span></div> : null}
+          <button type="button" className={`btn btn-primary ${styles.place}`} onClick={submit} aria-disabled={sending || undefined}>{sending ? t('placing') : t('placeOrder')}</button>
         </aside>
       </div>
     </div>

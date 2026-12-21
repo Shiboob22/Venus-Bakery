@@ -164,6 +164,7 @@
   "coDetails": "Your details",
   "fName": "Name",
   "fPhone": "Mobile number",
+  "fEmail": "Email",
   "coHow": "Delivery or pickup",
   "fArea": "Area",
   "areaPick": "Choose your area",
@@ -185,21 +186,21 @@
   "coNotes": "Notes for the baker",
   "notesPh": "For example: extra crisp fino",
   "coPay": "Payment",
-  "payNote": "Payment isn't live yet.",
-  "payOpts": [
-    "[payment method 1]",
-    "[payment method 2]"
-  ],
+  "payCash": "Pay in cash when you receive your order.",
   "coSummary": "Your order",
   "placeOrder": "Place order",
+  "placing": "Placing order…",
   "cantPlace": "We don't deliver to your area yet. Switch to pickup to continue.",
   "errName": "Enter your name.",
   "errPhone": "Enter your mobile number.",
   "errPhoneFmt": "Use 11 digits starting with 01.",
+  "errEmail": "Enter your email.",
+  "errEmailFmt": "Check your email address, for example name@example.com.",
   "errArea": "Choose your area.",
   "errStreet": "Enter your street and building.",
   "errFlat": "Enter your floor and flat.",
   "errSummary": "Some details are missing. Check the marked fields.",
+  "errSend": "Your order didn't go through. Check your connection and try again.",
   "cfTitle": "Your order is in",
   "cfNumber": "Order number",
   "cfPickup": "Pickup from Mahkama Square",
@@ -207,7 +208,7 @@
   "cfNext": "What happens next",
   "backHome": "Back to home",
   "cfSteps": [
-    "We text a confirmation to your number. [confirmation flow: to confirm]",
+    "We've emailed you the details of your order. You pay in cash when you receive it.",
     "Your order is baked that morning."
   ],
   "cfStepPickup": "Collect it from the counter on Mahkama Square in your window.",
@@ -313,5 +314,9 @@
   ],
   "moreSettings": "Settings",
   "moreLang": "Language",
-  "moreArea": "Delivery area"
+  "moreArea": "Delivery area",
+  "mailSubject": "Your Venus order",
+  "mailHello": "Hello",
+  "mailIntro": "We've received your order. Here are the details:",
+  "mailBye": "Thank you for ordering from Venus."
 }

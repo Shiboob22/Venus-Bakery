@@ -41,16 +41,18 @@ test('stacking keeps one card per family', () => {
   assert.ok(stacked.some((p) => p.id === 'fino'));
 });
 
-import { checkoutErrors, subtotal } from './order.ts';
+import { checkoutErrors, parseOrder, subtotal } from './order.ts';
 
 test('checkout validation', () => {
-  const ok = { name: 'Mona', phone: '010 1234 5678', area: 'a', street: '41 St', flat: '3' };
+  const ok = { name: 'Mona', phone: '010 1234 5678', email: 'mona@example.com', area: 'a', street: '41 St', flat: '3' };
   assert.deepEqual(checkoutErrors(ok, 'delivery'), {});
   assert.equal(checkoutErrors({ ...ok, phone: '0101234567' }, 'delivery').phone, 'errPhoneFmt');
   assert.equal(checkoutErrors({ ...ok, phone: '+20 10 1234 5678' }, 'delivery').phone, undefined);
   assert.equal(checkoutErrors({ ...ok, phone: '00201012345678' }, 'delivery').phone, undefined);
   assert.equal(checkoutErrors({ ...ok, phone: '+20 1234' }, 'delivery').phone, 'errPhoneFmt');
   assert.equal(checkoutErrors({ ...ok, phone: ' ' }, 'delivery').phone, 'errPhone');
+  assert.equal(checkoutErrors({ ...ok, email: '' }, 'delivery').email, 'errEmail');
+  assert.equal(checkoutErrors({ ...ok, email: 'mona@x' }, 'delivery').email, 'errEmailFmt');
   // Pickup needs no address.
   assert.deepEqual(checkoutErrors({ ...ok, area: '', street: '', flat: '' }, 'pickup'), {});
   assert.deepEqual(Object.keys(checkoutErrors({ ...ok, area: '', street: ' ', flat: '' }, 'delivery')).sort(), ['area', 'flat', 'street']);
@@ -91,4 +93,27 @@ test('tabAfterKey wraps arrows, flips them in RTL and handles Home/End', () => {
   assert.equal(tabAfterKey('Home', 2, 3, false), 0);
   assert.equal(tabAfterKey('End', 0, 3, true), 2);
   assert.equal(tabAfterKey('Enter', 0, 3, false), null);
+});
+
+test('parseOrder checks posted orders and recomputes the subtotal', () => {
+  const c = { priceOf: (k: string) => ({ fino: 17.5, kaiser: 10 } as Record<string, number>)[k], validKey: (k: string) => ['fino', 'kaiser', 'gift-g1'].includes(k), zones: { a: 'A' }, slots: 6 };
+  const ok = {
+    name: 'Mona', phone: '+20 10 1234 5678', email: 'mona@example.com', area: 'a', street: '41 St', flat: '3', landmark: '', notes: '',
+    fulfil: 'delivery', day: 0, eidDate: '', slot: 2, bag: { fino: 2, 'gift-g1': 1 }, locale: 'en', sub: 1,
+  };
+  const r = parseOrder(ok, c)!;
+  assert.equal(r.sub, 35);
+  assert.equal(r.order.phone, '01012345678');
+  assert.equal(parseOrder({ ...ok, bag: { cake: 1 } }, c), null);
+  assert.equal(parseOrder({ ...ok, bag: { fino: 0 } }, c), null);
+  assert.equal(parseOrder({ ...ok, bag: { fino: 1.5 } }, c), null);
+  assert.equal(parseOrder({ ...ok, bag: {} }, c), null);
+  assert.equal(parseOrder({ ...ok, slot: 6 }, c), null);
+  assert.equal(parseOrder({ ...ok, area: 'zz' }, c), null);
+  assert.equal(parseOrder({ ...ok, email: 'nope' }, c), null);
+  assert.equal(parseOrder({ ...ok, name: 'x'.repeat(101) }, c), null);
+  assert.equal(parseOrder({ ...ok, locale: 'fr' }, c), null);
+  assert.equal(parseOrder('x', c), null);
+  const p = parseOrder({ ...ok, fulfil: 'pickup', area: 'zz' }, c)!;
+  assert.deepEqual([p.order.area, p.order.street], ['', '']);
 });
