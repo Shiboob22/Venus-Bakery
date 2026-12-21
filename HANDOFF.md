@@ -97,7 +97,7 @@ Run `typecheck` after `build`: the build generates the route types (`PageProps<'
 ## Deliberate cuts
 
 - **Mixed box (kilo) picker:** not built, because the catalog has no kilo products.
-- **Notify me** (sold-out items): a toggle only. Nothing is sent.
+- **Notify me** (for sold-out items): not built, because no product is marked sold out. The menu's "available only" filter and sold-out sorting are in place for when one is.
 - **"Add to calendar" on the confirmation:** not built. The prototype's button only changes its label, and the slots are placeholders.
 - **The prototype's "Placeholders" screen:** not built. Use `content/placeholders.json` instead.
 - **Intro:** the 700 ms loading screen and the header wordmark slide are skipped. The header logo fades in instead.
