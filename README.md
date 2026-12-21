@@ -17,7 +17,6 @@ npm run dev
 - `src/app/globals.css`: colour, type and spacing tokens, shared button and type classes.
 - `public/brand`, `public/photos`: logos, patterns and the approved photos. Shots not taken yet render as sand blocks.
 
-## Build status
+## Status
 
-Done: tokens, fonts, RTL/i18n; header, footer and mobile tab bar; product card, bundle card and Add/stepper; Home.
-Next: Menu and Product; bag drawer, zone picker, checkout and confirmation; Ramadan, Story, Visit, Account and More; motion layer; intro.
+All pages and the motion layer are built. It is a demo, not launch-ready: see [HANDOFF.md](HANDOFF.md) for what's done, how the code fits together and what blocks a launch.
